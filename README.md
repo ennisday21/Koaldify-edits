@@ -1,4 +1,4 @@
-# Koaldify Edits v1.0
+# Koaldify Edits v1.0.1
 
 A **100% free, ad-free, watermark-free, offline-capable PWA creative studio** designed for indie developers on phones (Pixel 9 Pro Chrome, iPhone Safari) and desktop. Every image resize, filter, overlay, retouch stroke, GIF encode, and video recording runs **locally in your browser** with zero servers, zero uploads, and zero AI quotas.
 
@@ -12,7 +12,7 @@ A **100% free, ad-free, watermark-free, offline-capable PWA creative studio** de
 ## Free Hosting on GitHub Pages
 
 1. Create a new public repository on GitHub (for example `koaldify-edits`).
-2. Upload all files from this folder (`index.html`, `styles.css`, `app.js`, `manifest.webmanifest`, `sw.js`, `icons/`, and `README.md`) to the root of the `main` branch.
+2. Upload all files from this folder (`index.html`, `styles.css`, `app.js`, `manifest.json`, `sw.js`, and `README.md`) to the root of the `main` branch.
 3. In your repository, go to **Settings → Pages**.
 4. Under **Build and deployment**, select **Deploy from a branch**, choose branch **`main`** and folder **`/ (root)`**, then click **Save**.
 5. After about 1 minute, your live HTTPS studio will be ready at `https://<your-username>.github.io/koaldify-edits/`.
@@ -42,19 +42,27 @@ A **100% free, ad-free, watermark-free, offline-capable PWA creative studio** de
 ## Repository Structure
 
 ```text
-koaldify-edits-v1.0/
+koaldify-edits-v1.0.1/
 ├── index.html
 ├── styles.css
 ├── app.js
-├── manifest.webmanifest
+├── manifest.json
 ├── sw.js
 ├── README.md
-└── icons/
-    ├── favicon.svg
-    ├── icon-192.svg
-    ├── icon-512.svg
-    └── icon-maskable.svg
+├── icon-192.png
+├── icon-512.png
+├── icon-maskable-512.png
+├── apple-touch-icon.png
+├── favicon.svg
+├── icon-192.svg
+├── icon-512.svg
+├── icon-maskable.svg
+├── crew-koala.svg
+├── crew-raccoon.svg
+└── crew-turtle.svg  # Koala Krew assets (Koala, Raccoon & Laura Turtle)
 ```
+
+> **Koala Krew** is the official umbrella name for the recurring comic mascot crew: the **Koala** lead mascot, **Raccoon** sidekick, and **Laura Turtle** sidekick.
 
 ## License
 

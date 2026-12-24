@@ -1,18 +1,22 @@
-/* Koaldify Edits v1.0 Service Worker — 100% offline cache-first strategy */
-const CACHE_NAME = 'koaldify-edits-v1.0-brand';
+/* Koaldify Edits v1.0.1 Service Worker — flat root offline cache */
+const CACHE_NAME = 'koaldify-edits-v1.0.1';
 const CORE_ASSETS = [
   './',
   './index.html',
   './styles.css',
   './app.js',
-  './manifest.webmanifest',
-  './icons/icon-192.svg',
-  './icons/icon-512.svg',
-  './icons/icon-maskable.svg',
-  './icons/favicon.svg',
-  './icons/crew-koala.svg',
-  './icons/crew-raccoon.svg',
-  './icons/crew-turtle.svg'
+  './manifest.json',
+  './icon-192.png',
+  './icon-512.png',
+  './icon-maskable-512.png',
+  './apple-touch-icon.png',
+  './icon-192.svg',
+  './icon-512.svg',
+  './icon-maskable.svg',
+  './favicon.svg',
+  './crew-koala.svg',
+  './crew-raccoon.svg',
+  './crew-turtle.svg'
 ];
 
 self.addEventListener('install', (event) => {
@@ -39,6 +43,26 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const reqUrl = new URL(event.request.url);
   if (reqUrl.origin !== self.location.origin) return;
+
+  const isFreshFirst =
+    event.request.mode === 'navigate' ||
+    reqUrl.pathname.endsWith('/manifest.json') ||
+    reqUrl.pathname.endsWith('/index.html');
+
+  if (isFreshFirst) {
+    event.respondWith(
+      fetch(event.request)
+        .then((response) => {
+          if (response && response.status === 200 && response.type === 'basic') {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          }
+          return response;
+        })
+        .catch(() => caches.match(event.request).then((c) => c || caches.match('./index.html')))
+    );
+    return;
+  }
 
   event.respondWith(
     caches.match(event.request).then((cached) => {

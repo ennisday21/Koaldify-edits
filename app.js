@@ -389,7 +389,7 @@
   const DEFAULT_KITS = [
     {
       id: 'kit_myapps_crew',
-      name: 'My Apps — Koaldify Crew',
+      name: 'My Apps — Koala Krew',
       colors: ['#1C2E35', '#F2B705', '#2EE6A8', '#4DEEEA', '#B22222', '#A65E46', '#F5B82E', '#8E9599'],
       font: "'Bangers', Impact, 'Arial Black', sans-serif"
     },
@@ -677,7 +677,7 @@
 
       ctx.fillStyle = '#8E9599';
       ctx.font = '800 24px "Nunito", ui-rounded, system-ui, sans-serif';
-      ctx.fillText('Koala + Raccoon + Turtle Crew • Built for Indie Devs', 540, 968);
+      ctx.fillText('Koala Krew (Koala • Raccoon • Turtle) • Built for Indie Devs', 540, 968);
     } else {
       // Scene 2: Humorous Raccoon + Turtle Motion Comic Panel
       ctx.fillStyle = '#A65E46';
