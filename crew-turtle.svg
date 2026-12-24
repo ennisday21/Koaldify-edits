@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 270" width="260" height="270">
+  <!-- Olive-green shell peeking behind -->
+  <ellipse cx="136" cy="184" rx="74" ry="58" fill="#5D7336" stroke="#0C1418" stroke-width="7"/>
+  <path d="M90 156 Q136 138 182 156 M76 190 Q136 172 196 190 M136 128 L136 236" fill="none" stroke="#3D4E21" stroke-width="5" stroke-linecap="round"/>
+  <!-- Long wavy dark-brown hair (back layer) with caramel highlights -->
+  <path d="M62 88 C42 126, 48 180, 68 202 C82 184, 86 138, 86 106 Z" fill="#3D2618" stroke="#0C1418" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M178 88 C202 124, 198 182, 174 204 C162 184, 158 138, 156 106 Z" fill="#3D2618" stroke="#0C1418" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Caramel highlight ribbons -->
+  <path d="M62 106 Q52 146 66 184" fill="none" stroke="#B67A3D" stroke-width="5" stroke-linecap="round"/>
+  <path d="M178 106 Q188 146 172 186" fill="none" stroke="#C6894A" stroke-width="5" stroke-linecap="round"/>
+  <!-- Golden-tan plastron belly -->
+  <ellipse cx="122" cy="196" rx="46" ry="44" fill="#E3C37D" stroke="#0C1418" stroke-width="6.5"/>
+  <path d="M88 184 L156 184 M88 206 L156 206 M122 154 L122 238" fill="none" stroke="#A68646" stroke-width="4" stroke-linecap="round"/>
+  <!-- Crossbody strap to waist-level crochet pouch on right side -->
+  <path d="M84 156 L176 206" stroke="#A65E46" stroke-width="9" stroke-linecap="round"/>
+  <path d="M84 156 L176 206" stroke="#0C1418" stroke-width="2.5" stroke-dasharray="10,6" opacity="0.5"/>
+  <!-- Left & right green turtle hands with pink-and-white French tip nails -->
+  <g transform="translate(64 190)">
+    <path d="M16 -6 C-2 -8, -16 6, -12 22 C-8 30, 8 28, 20 14 Z" fill="#58A85C" stroke="#0C1418" stroke-width="5.5"/>
+    <!-- French tip nails -->
+    <ellipse cx="-8" cy="10" rx="4.5" ry="3.5" fill="#F4A7B9" stroke="#0C1418" stroke-width="1.5"/>
+    <path d="M-11 9 Q-8 6 -5 9" stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <ellipse cx="-9" cy="19" rx="4.5" ry="3.5" fill="#F4A7B9" stroke="#0C1418" stroke-width="1.5"/>
+    <path d="M-12 18 Q-9 15 -6 18" stroke="#FFFFFF" stroke-width="2" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- Feet with pink-and-white French tip nails -->
+  <g transform="translate(96 242)">
+    <ellipse cx="0" cy="0" rx="22" ry="13" fill="#58A85C" stroke="#0C1418" stroke-width="5.5"/>
+    <ellipse cx="-10" cy="-4" rx="4" ry="3" fill="#F4A7B9"/>
+    <path d="M-13 -5 Q-10 -8 -7 -5" stroke="#FFFFFF" stroke-width="1.8" fill="none"/>
+    <ellipse cx="0" cy="-6" rx="4" ry="3" fill="#F4A7B9"/>
+    <path d="M-3 -7 Q0 -10 3 -7" stroke="#FFFFFF" stroke-width="1.8" fill="none"/>
+  </g>
+  <g transform="translate(150 242)">
+    <ellipse cx="0" cy="0" rx="22" ry="13" fill="#58A85C" stroke="#0C1418" stroke-width="5.5"/>
+    <ellipse cx="0" cy="-6" rx="4" ry="3" fill="#F4A7B9"/>
+    <path d="M-3 -7 Q0 -10 3 -7" stroke="#FFFFFF" stroke-width="1.8" fill="none"/>
+    <ellipse cx="10" cy="-4" rx="4" ry="3" fill="#F4A7B9"/>
+    <path d="M7 -5 Q10 -8 13 -5" stroke="#FFFFFF" stroke-width="1.8" fill="none"/>
+  </g>
+  <!-- Waist-level pouch on her right side beside shell with yarn ball & wooden crochet hook -->
+  <g transform="translate(194 208)">
+    <!-- Wooden crochet hook poking out -->
+    <line x1="8" y1="-28" x2="26" y2="-56" stroke="#C8935E" stroke-width="6.5" stroke-linecap="round"/>
+    <line x1="8" y1="-28" x2="26" y2="-56" stroke="#0C1418" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M26 -56 Q31 -58 29 -51" fill="none" stroke="#C8935E" stroke-width="4" stroke-linecap="round"/>
+    <!-- Coral-pink/cream yarn ball -->
+    <circle cx="4" cy="-24" r="18" fill="#F08080" stroke="#0C1418" stroke-width="5"/>
+    <path d="M-8 -34 Q6 -20 14 -36 M-12 -20 Q6 -28 18 -14 M-4 -10 Q8 -16 14 -24" fill="none" stroke="#FFF2E6" stroke-width="3.2" stroke-linecap="round"/>
+    <!-- Pouch -->
+    <rect x="-22" y="-14" width="48" height="36" rx="10" fill="#A65E46" stroke="#0C1418" stroke-width="5.5"/>
+    <path d="M-22 -4 L26 -4" stroke="#0C1418" stroke-width="4"/>
+    <circle cx="2" cy="10" r="4" fill="#F2B705"/>
+  </g>
+  <!-- Friendly green turtle head -->
+  <ellipse cx="122" cy="106" rx="52" ry="44" fill="#63B866" stroke="#0C1418" stroke-width="7"/>
+  <!-- Off-center parted wavy dark-brown hair with caramel highlights -->
+  <path d="M68 100 C70 50, 174 48, 176 100 C158 76, 134 66, 108 66 C94 66, 78 80, 68 100 Z" fill="#3D2618" stroke="#0C1418" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M108 66 C122 52, 152 54, 168 82" fill="none" stroke="#C6894A" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M76 84 Q92 66 106 66" fill="none" stroke="#B67A3D" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Eyes with fluffy curved black lash extensions -->
+  <circle cx="102" cy="106" r="7.5" fill="#0C1418"/>
+  <circle cx="99.5" cy="103" r="2.6" fill="#FFFFFF"/>
+  <path d="M92 100 Q98 91 108 97 M90 102 L84 95 M94 97 L90 89 M101 96 L99 88" fill="none" stroke="#0C1418" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="144" cy="106" r="7.5" fill="#0C1418"/>
+  <circle cx="141.5" cy="103" r="2.6" fill="#FFFFFF"/>
+  <path d="M138 97 Q148 91 154 100 M156 102 L162 95 M152 97 L156 89 M145 96 L147 88" fill="none" stroke="#0C1418" stroke-width="3.2" stroke-linecap="round"/>
+  <!-- Rosy cheeks & sweet smile -->
+  <ellipse cx="86" cy="120" rx="8" ry="4.5" fill="#F08080" opacity="0.45"/>
+  <ellipse cx="158" cy="120" rx="8" ry="4.5" fill="#F08080" opacity="0.45"/>
+  <path d="M108 124 Q122 135 136 123" fill="none" stroke="#0C1418" stroke-width="4.5" stroke-linecap="round"/>
+</svg>

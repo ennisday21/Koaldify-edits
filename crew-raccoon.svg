@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 260" width="240" height="260">
+  <!-- Striped tail -->
+  <path d="M168 188 C206 186, 214 148, 198 134 C182 122, 166 154, 158 176" fill="#7D8286" stroke="#0C1418" stroke-width="6.5" stroke-linejoin="round"/>
+  <path d="M180 176 L195 162 M186 158 L200 146" stroke="#1E2428" stroke-width="8" stroke-linecap="round"/>
+  <!-- Ears -->
+  <polygon points="62,84 52,38 98,64" fill="#7D8286" stroke="#0C1418" stroke-width="6.5" stroke-linejoin="round"/>
+  <polygon points="68,78 62,50 88,66" fill="#D4CCC8"/>
+  <polygon points="178,84 188,38 142,64" fill="#7D8286" stroke="#0C1418" stroke-width="6.5" stroke-linejoin="round"/>
+  <polygon points="172,78 178,50 152,66" fill="#D4CCC8"/>
+  <!-- Body + Brown leather utility vest -->
+  <path d="M68 158 L172 158 L184 230 L56 230 Z" fill="#8E9599" stroke="#0C1418" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M68 158 L108 158 L104 212 L62 212 Z" fill="#6E4427" stroke="#0C1418" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M172 158 L132 158 L136 212 L178 212 Z" fill="#6E4427" stroke="#0C1418" stroke-width="6" stroke-linejoin="round"/>
+  <!-- Utility belt + pouches -->
+  <rect x="56" y="206" width="128" height="16" rx="6" fill="#4A2E19" stroke="#0C1418" stroke-width="5"/>
+  <rect x="108" y="203" width="24" height="22" rx="4" fill="#F2B705" stroke="#0C1418" stroke-width="4.5"/>
+  <rect x="68" y="202" width="22" height="24" rx="5" fill="#7A4C2A" stroke="#0C1418" stroke-width="4.5"/>
+  <rect x="150" y="202" width="22" height="24" rx="5" fill="#7A4C2A" stroke="#0C1418" stroke-width="4.5"/>
+  <!-- Head -->
+  <ellipse cx="120" cy="112" rx="60" ry="48" fill="#8E9599" stroke="#0C1418" stroke-width="7"/>
+  <!-- Cheek tufts -->
+  <polygon points="56,118 42,108 58,104" fill="#E3E6E8" stroke="#0C1418" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="184,118 198,108 182,104" fill="#E3E6E8" stroke="#0C1418" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Raccoon eye mask -->
+  <path d="M70 112 Q92 94 120 110 Q148 94 170 112 Q160 132 120 124 Q80 132 70 112 Z" fill="#1C2429" stroke="#0C1418" stroke-width="4"/>
+  <!-- Eyes -->
+  <circle cx="96" cy="114" r="7" fill="#FFFFFF"/>
+  <circle cx="97" cy="114" r="4" fill="#0C1418"/>
+  <circle cx="144" cy="114" r="7" fill="#FFFFFF"/>
+  <circle cx="143" cy="114" r="4" fill="#0C1418"/>
+  <!-- Muzzle & nose -->
+  <ellipse cx="120" cy="136" rx="26" ry="18" fill="#E6E9EB" stroke="#0C1418" stroke-width="4.5"/>
+  <ellipse cx="120" cy="128" rx="9" ry="7" fill="#0C1418"/>
+  <path d="M106 141 Q120 149 134 139" fill="none" stroke="#0C1418" stroke-width="4" stroke-linecap="round"/>
+  <!-- Brass aviator goggles pushed up on forehead -->
+  <path d="M68 82 L172 82" stroke="#4A2E19" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="96" cy="80" r="20" fill="#B8893A" stroke="#0C1418" stroke-width="5.5"/>
+  <circle cx="96" cy="80" r="13" fill="#4DEEEA" stroke="#0C1418" stroke-width="3.5"/>
+  <path d="M88 74 L96 70" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="144" cy="80" r="20" fill="#B8893A" stroke="#0C1418" stroke-width="5.5"/>
+  <circle cx="144" cy="80" r="13" fill="#4DEEEA" stroke="#0C1418" stroke-width="3.5"/>
+  <path d="M136 74 L144 70" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+  <rect x="114" y="76" width="12" height="8" rx="3" fill="#B8893A" stroke="#0C1418" stroke-width="3"/>
+</svg>
