@@ -1,5 +1,8 @@
-/* Koaldify Edits v1.0.1 Service Worker — flat root offline cache */
-const CACHE_NAME = 'koaldify-edits-v1.0.1';
+/* Koaldify Edits v1.1 Service Worker — flat root offline cache + Share Target handler */
+const CACHE_NAME = 'koaldify-edits-v1.1';
+const SHARED_CACHE = 'koaldify-shared-v1.1';
+const SHARED_KEY = './__shared_image__';
+
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -32,7 +35,7 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((keys) =>
       Promise.all(
         keys
-          .filter((key) => key !== CACHE_NAME)
+          .filter((key) => key !== CACHE_NAME && key !== SHARED_CACHE)
           .map((key) => caches.delete(key))
       )
     ).then(() => self.clients.claim())
@@ -40,9 +43,45 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
   const reqUrl = new URL(event.request.url);
+
+  // Handle Android PWA Share Target POST (Google Photos / Files -> Koaldify Edits)
+  if (
+    event.request.method === 'POST' &&
+    reqUrl.origin === self.location.origin &&
+    reqUrl.searchParams.get('share') === '1'
+  ) {
+    event.respondWith((async () => {
+      try {
+        const formData = await event.request.formData();
+        const file = formData.get('media');
+        if (file && typeof file.arrayBuffer === 'function') {
+          const buf = await file.arrayBuffer();
+          const cache = await caches.open(SHARED_CACHE);
+          await cache.put(
+            SHARED_KEY,
+            new Response(buf, {
+              headers: {
+                'Content-Type': file.type || 'image/png',
+                'X-Shared-Name': encodeURIComponent(file.name || 'shared-image.png')
+              }
+            })
+          );
+          return Response.redirect('./index.html?shared=1', 303);
+        }
+      } catch (_) {
+        // Fall through to clean redirect
+      }
+      return Response.redirect('./index.html', 303);
+    })());
+    return;
+  }
+
+  if (event.request.method !== 'GET') return;
   if (reqUrl.origin !== self.location.origin) return;
+
+  // Never intercept temporary shared cache read
+  if (reqUrl.pathname.endsWith('/__shared_image__')) return;
 
   const isFreshFirst =
     event.request.mode === 'navigate' ||

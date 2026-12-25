@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#1C2E35" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="description" content="Koaldify Edits v1.0 — 100% free, ad-free, watermark-free, offline-capable creative studio PWA for indie developers." />
-  <title>Koaldify Edits v1.0 — Creative Studio</title>
+  <meta name="description" content="Koaldify Edits v1.1 — 100% free, ad-free, watermark-free, offline-capable creative studio PWA for indie developers." />
+  <title>Koaldify Edits v1.1 — Creative Studio</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
@@ -19,32 +19,12 @@
   <header class="app-header">
     <div class="brand-group">
       <div class="brand-icon" aria-hidden="true">
-        <svg viewBox="0 0 192 192">
-          <rect width="192" height="192" rx="34" fill="#1C2E35"/>
-          <circle cx="48" cy="86" r="26" fill="#8E9599" stroke="#0C1418" stroke-width="6"/>
-          <circle cx="48" cy="86" r="14" fill="#D5C8C0"/>
-          <circle cx="144" cy="86" r="26" fill="#8E9599" stroke="#0C1418" stroke-width="6"/>
-          <circle cx="144" cy="86" r="14" fill="#D5C8C0"/>
-          <path d="M52 78 C52 38, 140 38, 140 78" fill="none" stroke="#243A43" stroke-width="11" stroke-linecap="round"/>
-          <ellipse cx="96" cy="108" rx="48" ry="42" fill="#9AA8AE" stroke="#0C1418" stroke-width="6"/>
-          <path d="M54 88 C58 56, 134 56, 138 88 Z" fill="#B22222" stroke="#0C1418" stroke-width="5"/>
-          <rect x="116" y="75" width="32" height="14" rx="7" fill="#8A1818" stroke="#0C1418" stroke-width="4"/>
-          <rect x="33" y="82" width="22" height="38" rx="10" fill="#2B4550" stroke="#0C1418" stroke-width="5"/>
-          <rect x="39" y="90" width="8" height="22" rx="4" fill="#2EE6A8"/>
-          <rect x="137" y="82" width="22" height="38" rx="10" fill="#2B4550" stroke="#0C1418" stroke-width="5"/>
-          <rect x="145" y="90" width="8" height="22" rx="4" fill="#2EE6A8"/>
-          <circle cx="77" cy="105" r="5.5" fill="#0C1418"/>
-          <circle cx="75.5" cy="103" r="2" fill="#F3F6F8"/>
-          <circle cx="115" cy="105" r="5.5" fill="#0C1418"/>
-          <circle cx="113.5" cy="103" r="2" fill="#F3F6F8"/>
-          <ellipse cx="96" cy="116" rx="14" ry="18" fill="#1E282C" stroke="#0C1418" stroke-width="4"/>
-          <path d="M84 139 Q96 146 108 139" fill="none" stroke="#0C1418" stroke-width="4" stroke-linecap="round"/>
-        </svg>
+        <img src="./icon-192.png" alt="Koaldify Edits Koala" style="width:100%;height:100%;object-fit:cover;display:block;" />
       </div>
       <div class="brand-text">
-        <h1 class="brand-title">Koaldify Edits <span style="color:#2EE6A8;font-size:11px;font-weight:800;">v1.0</span></h1>
+        <h1 class="brand-title">Koaldify Edits <span style="color:#4DEEEA;font-family:var(--font-sans);font-size:11px;font-weight:800;letter-spacing:0;">v1.1</span></h1>
         <div class="brand-sub">
-          <span id="headerProjectName">Untitled Project</span>
+          <span id="headerProjectName">Koaldify Draft</span>
           <span class="offline-badge">● 100% LOCAL</span>
         </div>
       </div>
@@ -52,16 +32,15 @@
     <div class="header-actions">
       <button type="button" class="btn btn-sm btn-ghost" id="btnQuickUndo" title="Undo (Ctrl+Z)" disabled>↩</button>
       <button type="button" class="btn btn-sm btn-ghost" id="btnQuickRedo" title="Redo (Ctrl+Shift+Z)" disabled>↪</button>
-      <button type="button" class="btn btn-sm btn-primary" id="btnQuickExport">Export</button>
+      <button type="button" class="btn btn-sm btn-primary" id="btnQuickExport">Save</button>
     </div>
   </header>
 
-  <!-- Desktop Tab Bar -->
+  <!-- Desktop 3-Tab Bar -->
   <nav class="desktop-tabs" aria-label="Studio Sections">
-    <button type="button" class="desktop-tab-btn active" data-tab="frame">📐 Frame &amp; Ratio</button>
-    <button type="button" class="desktop-tab-btn" data-tab="layers">💬 Overlays &amp; Retouch</button>
-    <button type="button" class="desktop-tab-btn" data-tab="motion">🎬 Motion &amp; GIF</button>
-    <button type="button" class="desktop-tab-btn" data-tab="kits">🧰 Kits &amp; Settings</button>
+    <button type="button" class="desktop-tab-btn active" data-tab="studio">⚡ Studio</button>
+    <button type="button" class="desktop-tab-btn" data-tab="ai">🤖 AI</button>
+    <button type="button" class="desktop-tab-btn" data-tab="advanced">🛠 Advanced</button>
   </nav>
 
   <!-- Main Workspace -->
@@ -72,10 +51,10 @@
         <div class="stage-meta">
           <span class="pill-info pill-accent" id="stageDimBadge">1080 × 1350</span>
           <span class="pill-info" id="stageRatioBadge">4:5</span>
-          <span class="pill-info" id="stageModeBadge">Fit • Auto Edge</span>
+          <span class="pill-info pill-cyan" id="stageModeBadge">Fit • Auto Edge</span>
         </div>
         <div class="stage-tools-right">
-          <button type="button" class="btn btn-sm btn-ghost" id="btnStageEyedrop" title="Eyedropper">💧 Pick Color</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="btnStageEyedrop" title="Eyedropper">💧 Pick</button>
           <button type="button" class="btn btn-sm btn-ghost" id="btnToggleChecker" title="Toggle Backdrop">Grid</button>
         </div>
       </div>
@@ -96,404 +75,136 @@
       </div>
     </section>
 
-    <!-- Tabbed Tool Inspector -->
+    <!-- Tabbed Inspector Panel -->
     <section class="inspector-panel">
-      <!-- TAB 1: FRAME & RATIO STUDIO -->
-      <div class="tab-pane active" id="pane-frame">
+      <!-- ==================== TAB 1: STUDIO (DEFAULT) ==================== -->
+      <div class="tab-pane active" id="pane-studio">
+        <!-- Source Image / Multi-Frame Dropzone -->
         <div class="card">
           <div class="card-title-row">
-            <h2 class="card-title">📸 Source Image</h2>
-            <button type="button" class="btn btn-sm btn-ghost" id="btnLoadDemoArt">Load Demo Art</button>
+            <h2 class="card-title">📸 Source Image &amp; Frames</h2>
+            <button type="button" class="btn btn-sm btn-ghost" id="btnLoadDemoArt">Demo Krew</button>
           </div>
           <label class="dropzone" id="imageDropzone" for="inputMainImage">
-            <strong>Tap to upload or drag &amp; drop image</strong>
-            <span>PNG, JPEG, WebP, GIF, SVG — stays 100% on device</span>
-            <input type="file" id="inputMainImage" accept="image/*" class="sr-only" />
+            <strong>Tap to upload photo(s) or drop here</strong>
+            <span>Single image edits instantly • Multiple images load GIF maker</span>
+            <input type="file" id="inputMainImage" accept="image/*" multiple class="sr-only" />
           </label>
         </div>
 
+        <!-- Quick Actions Bar -->
         <div class="card">
           <div class="card-title-row">
-            <h2 class="card-title">📐 Exact Aspect Ratio &amp; Size</h2>
+            <h2 class="card-title">⚡ Quick Actions</h2>
+            <button type="button" class="btn btn-sm btn-emerald" id="btnAutoEnhance">✨ Auto-Enhance</button>
           </div>
-          <div class="chip-grid" id="ratioPresetGrid">
-            <button type="button" class="chip" data-w="1080" data-h="1920" data-label="9:16">9:16</button>
-            <button type="button" class="chip active" data-w="1080" data-h="1350" data-label="4:5">4:5</button>
-            <button type="button" class="chip" data-w="1080" data-h="1080" data-label="1:1">1:1</button>
-            <button type="button" class="chip" data-w="1920" data-h="1080" data-label="16:9">16:9</button>
-            <button type="button" class="chip" data-w="1024" data-h="500" data-label="Play Store">Play Store (1024×500)</button>
-            <button type="button" class="chip" data-w="512" data-h="512" data-label="App Icon">App Icon (512×512)</button>
-          </div>
-          <div class="field-row" style="margin-top:10px;">
-            <div class="field">
-              <label for="inputCanvasW">Custom Width (px)</label>
-              <input type="number" id="inputCanvasW" min="64" max="4096" step="1" value="1080" />
-            </div>
-            <div class="field">
-              <label for="inputCanvasH">Custom Height (px)</label>
-              <input type="number" id="inputCanvasH" min="64" max="4096" step="1" value="1350" />
-            </div>
-          </div>
-          <button type="button" class="btn btn-sm btn-ghost" id="btnApplyCustomSize" style="width:100%;">Apply Custom W×H</button>
-        </div>
-
-        <div class="card">
-          <div class="card-title-row">
-            <h2 class="card-title">🖼️ Fit Mode &amp; Background Fill</h2>
-          </div>
-          <div class="segmented" style="margin-bottom:10px;">
-            <button type="button" id="btnModeFit" class="active">Zero-Crop Fit</button>
-            <button type="button" id="btnModeFill">Fill / Zoom</button>
+          <div class="quick-bar">
+            <button type="button" class="quick-btn" id="btnToggleCrop">
+              <span class="q-ico">✂️</span><span>Crop Box</span>
+            </button>
+            <button type="button" class="quick-btn" id="btnGridSplit2">
+              <span class="q-ico">⊞</span><span>2×2 Split</span>
+            </button>
+            <button type="button" class="quick-btn" id="btnGridSplit3">
+              <span class="q-ico">▦</span><span>3×3 Split</span>
+            </button>
+            <button type="button" class="quick-btn" id="btnQuickSaveDone">
+              <span class="q-ico">💾</span><span>Save Done</span>
+            </button>
           </div>
 
-          <div id="fitOptionsBox">
-            <div class="field">
-              <label for="selectBgType">Background Fill Type</label>
-              <select id="selectBgType">
-                <option value="edge">Auto Edge-Sampled Color</option>
-                <option value="solid">Custom Solid Color</option>
-                <option value="gradient">Two-Color Gradient</option>
-                <option value="blur">Blurred Background Copy</option>
-              </select>
+          <!-- Interactive Crop Panel (draggable + resizable on canvas) -->
+          <div id="cropBoxPanel" class="crop-box-panel hidden">
+            <div class="field-label" style="margin-bottom:6px;">
+              <span style="color:var(--cyan);">Drag inside box to move • Drag corner handle to resize</span>
             </div>
-
-            <div id="bgSolidControls" class="hidden">
-              <div class="color-row" style="margin-bottom:8px;">
-                <input type="color" id="inputBgColor1" value="#1C2E35" aria-label="Background Color" />
-                <input type="text" id="inputBgHex1" value="#1C2E35" style="width:105px;" aria-label="Hex Color" />
-                <button type="button" class="btn btn-sm btn-ghost" id="btnBgEyedrop">💧 Eyedrop</button>
-              </div>
-              <div class="color-row" id="quickPaletteSwatches1"></div>
+            <div class="chip-grid" id="cropLockGrid" style="margin-bottom:8px;">
+              <button type="button" class="chip active" data-crop-lock="free">Free</button>
+              <button type="button" class="chip" data-crop-lock="1">1:1</button>
+              <button type="button" class="chip" data-crop-lock="0.8">4:5</button>
+              <button type="button" class="chip" data-crop-lock="0.5625">9:16</button>
+              <button type="button" class="chip" data-crop-lock="1.7778">16:9</button>
             </div>
+            <div class="btn-grid-2">
+              <button type="button" class="btn btn-sm btn-emerald" id="btnApplyCrop">Apply Crop</button>
+              <button type="button" class="btn btn-sm btn-ghost" id="btnCancelCrop">Cancel</button>
+            </div>
+          </div>
 
-            <div id="bgGradientControls" class="hidden" style="margin-top:8px;">
-              <div class="field-row">
-                <div class="field">
-                  <label for="inputBgGradA">Color A</label>
-                  <input type="color" id="inputBgGradA" value="#132026" />
-                </div>
-                <div class="field">
-                  <label for="inputBgGradB">Color B</label>
-                  <input type="color" id="inputBgGradB" value="#2D4752" />
-                </div>
-              </div>
-              <div class="field">
-                <label for="inputGradAngle">Gradient Angle <span class="label-val" id="valGradAngle">135°</span></label>
-                <input type="range" id="inputGradAngle" min="0" max="360" value="135" />
+          <!-- Grid Split Preview + ZIP Download -->
+          <div id="splitPreviewWrap" class="split-grid-wrap hidden">
+            <div class="card-title-row" style="margin-bottom:4px;">
+              <span style="font-size:12.5px;font-weight:900;color:var(--gold);" id="splitPreviewTitle">Grid Tiles</span>
+              <div style="display:flex;gap:6px;">
+                <button type="button" class="btn btn-sm btn-primary" id="btnDownloadSplitZip">⬇ ZIP All PNGs</button>
+                <button type="button" class="btn btn-sm btn-ghost" id="btnCloseSplit">✕</button>
               </div>
             </div>
-
-            <div id="bgBlurControls" class="hidden" style="margin-top:8px;">
-              <div class="field">
-                <label for="inputBgBlur">Blur Intensity <span class="label-val" id="valBgBlur">28px</span></label>
-                <input type="range" id="inputBgBlur" min="6" max="60" value="28" />
-              </div>
-            </div>
+            <div class="split-tiles cols-2" id="splitTilesGrid"></div>
           </div>
 
-          <div id="fillOptionsBox" class="hidden">
-            <div class="field">
-              <label for="inputFillScale">Zoom Scale <span class="label-val" id="valFillScale">1.00×</span></label>
-              <input type="range" id="inputFillScale" min="100" max="300" value="100" />
-            </div>
-            <div class="field">
-              <label for="inputFillPanX">Pan Horizontal <span class="label-val" id="valFillPanX">0%</span></label>
-              <input type="range" id="inputFillPanX" min="-100" max="100" value="0" />
-            </div>
-            <div class="field">
-              <label for="inputFillPanY">Pan Vertical <span class="label-val" id="valFillPanY">0%</span></label>
-              <input type="range" id="inputFillPanY" min="-100" max="100" value="0" />
+          <!-- 1-Tap Resize Presets -->
+          <div style="margin-top:12px;">
+            <div class="field-label" style="margin-bottom:5px;"><span>1-Tap Resize Presets</span></div>
+            <div class="chip-grid" id="ratioPresetGrid">
+              <button type="button" class="chip" data-w="512" data-h="512" data-label="Avatar">Avatar (512)</button>
+              <button type="button" class="chip" data-w="1080" data-h="1920" data-label="Trivia BG">Trivia BG (9:16)</button>
+              <button type="button" class="chip" data-w="1024" data-h="500" data-label="Play Store">Play Store (1024×500)</button>
+              <button type="button" class="chip" data-w="1080" data-h="1080" data-label="1:1">Square (1:1)</button>
+              <button type="button" class="chip active" data-w="1080" data-h="1350" data-label="4:5">4:5</button>
+              <button type="button" class="chip" data-w="1920" data-h="1080" data-label="16:9">16:9</button>
             </div>
           </div>
-        </div>
 
-        <div class="card">
-          <div class="card-title-row">
-            <h2 class="card-title">✨ Image Enhancements</h2>
-            <button type="button" class="btn btn-sm btn-ghost" id="btnResetFilters">Reset</button>
-          </div>
-          <div class="field">
-            <label for="fltBrightness">Brightness <span class="label-val" id="valBrightness">0</span></label>
-            <input type="range" id="fltBrightness" min="-100" max="100" value="0" />
-          </div>
-          <div class="field">
-            <label for="fltContrast">Contrast <span class="label-val" id="valContrast">0</span></label>
-            <input type="range" id="fltContrast" min="-100" max="100" value="0" />
-          </div>
-          <div class="field">
-            <label for="fltSaturation">Saturation <span class="label-val" id="valSaturation">0</span></label>
-            <input type="range" id="fltSaturation" min="-100" max="100" value="0" />
-          </div>
-          <div class="field">
-            <label for="fltSharpness">Sharpness (Unsharp 3×3) <span class="label-val" id="valSharpness">0</span></label>
-            <input type="range" id="fltSharpness" min="0" max="100" value="0" />
-          </div>
-          <div class="field">
-            <label for="fltWarmth">Warmth <span class="label-val" id="valWarmth">0</span></label>
-            <input type="range" id="fltWarmth" min="-100" max="100" value="0" />
-          </div>
-          <div class="field">
-            <label for="fltVignette">Vignette <span class="label-val" id="valVignette">0</span></label>
-            <input type="range" id="fltVignette" min="0" max="100" value="0" />
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-title-row">
-            <h2 class="card-title">💾 Full-Resolution Export</h2>
-          </div>
-          <div class="field-row">
-            <div class="field">
-              <label for="exportFormat">Format</label>
-              <select id="exportFormat">
-                <option value="image/png">PNG (Lossless)</option>
-                <option value="image/jpeg">JPEG</option>
-                <option value="image/webp">WebP</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="exportFilename">Filename</label>
-              <input type="text" id="exportFilename" value="koaldify-edit" />
-            </div>
-          </div>
-          <div class="field" id="exportQualityRow">
-            <label for="exportQuality">Quality <span class="label-val" id="valExportQuality">95%</span></label>
-            <input type="range" id="exportQuality" min="10" max="100" value="95" />
-          </div>
-          <button type="button" class="btn btn-primary" id="btnExportImage" style="width:100%;">⬇ Download Full-Res Image</button>
-        </div>
-      </div>
-
-      <!-- TAB 2: OVERLAYS & RETOUCH -->
-      <div class="tab-pane" id="pane-layers">
-        <div class="card">
-          <div class="card-title-row">
-            <h2 class="card-title">🛠 Canvas Tool Mode</h2>
-            <div class="btn-row">
-              <button type="button" class="btn btn-sm btn-ghost" id="btnUndo" disabled>↩ Undo</button>
-              <button type="button" class="btn btn-sm btn-ghost" id="btnRedo" disabled>↪ Redo</button>
-            </div>
-          </div>
-          <div class="segmented" style="margin-bottom:10px;">
-            <button type="button" id="btnToolLayers" class="active">✋ Move Layers</button>
-            <button type="button" id="btnToolPaint">🖌 Spot Retouch</button>
-          </div>
-          <div id="retouchControls" class="hidden">
-            <div class="field">
-              <label>Paint-Over Color</label>
-              <div class="color-row">
-                <input type="color" id="brushColor" value="#1C2E35" aria-label="Brush Color" />
-                <button type="button" class="btn btn-sm btn-ghost" id="btnBrushEyedrop">💧 Sample Canvas</button>
-                <button type="button" class="btn btn-sm btn-crimson" id="btnClearStrokes">Clear Paint</button>
-              </div>
-            </div>
-            <div class="field">
-              <label for="brushSize">Brush Size <span class="label-val" id="valBrushSize">28px</span></label>
-              <input type="range" id="brushSize" min="4" max="120" value="28" />
-            </div>
-            <div class="field">
-              <label for="brushHardness">Brush Hardness <span class="label-val" id="valBrushHardness">65%</span></label>
-              <input type="range" id="brushHardness" min="5" max="100" value="65" />
-            </div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-title-row">
-            <h2 class="card-title">➕ Add Overlay Layer</h2>
-          </div>
-          <div class="btn-grid-2">
-            <button type="button" class="btn btn-emerald" id="btnAddText">T Text</button>
-            <button type="button" class="btn btn-primary" id="btnAddBubble">💬 Speech Bubble</button>
-            <button type="button" class="btn btn-crimson" id="btnAddBanner">🏷 Promo Banner</button>
-            <label class="btn btn-ghost" for="inputAddSticker" style="cursor:pointer;">
-              🧩 PNG Sticker
-              <input type="file" id="inputAddSticker" accept="image/*" class="sr-only" />
-            </label>
-          </div>
-          <div style="margin-top:10px;padding-top:10px;border-top:2px solid var(--ink);">
-            <div class="field-label" style="margin-bottom:4px;"><span>🐨 Drop In the Koala Krew (SVG Stickers)</span><span style="color:var(--cyan);">1-Tap</span></div>
+          <!-- Koala Krew 1-Tap Stickers -->
+          <div style="margin-top:12px;padding-top:10px;border-top:2px solid var(--ink);">
+            <div class="field-label" style="margin-bottom:4px;"><span>🐨 Drop In the Koala Krew</span><span style="color:var(--cyan);">1-Tap Stickers</span></div>
             <div class="crew-grid">
               <button type="button" class="crew-btn" id="btnCrewKoala" title="Add Koala sticker">
-                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMjYwIiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjI2MCI+CiAgPCEtLSBTa2F0ZWJvYXJkIHBlZWtpbmcgYmVsb3cgLS0+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTIwIDIyOCkgcm90YXRlKC03KSI+CiAgICA8cmVjdCB4PSItODYiIHk9Ii0xMiIgd2lkdGg9IjE3MiIgaGVpZ2h0PSIyMCIgcng9IjEwIiBmaWxsPSIjQTY1RTQ2IiBzdHJva2U9IiMwQzE0MTgiIHN0cm9rZS13aWR0aD0iNiIvPgogICAgPHJlY3QgeD0iLTc4IiB5PSItNiIgd2lkdGg9IjE1NiIgaGVpZ2h0PSI2IiByeD0iMyIgZmlsbD0iI0Y1QjgyRSIgb3BhY2l0eT0iMC42NSIvPgogICAgPGNpcmNsZSBjeD0iLTU0IiBjeT0iMTQiIHI9IjEwIiBmaWxsPSIjNERFRUVBIiBzdHJva2U9IiMwQzE0MTgiIHN0cm9rZS13aWR0aD0iNC41Ii8+CiAgICA8Y2lyY2xlIGN4PSI1NCIgY3k9IjE0IiByPSIxMCIgZmlsbD0iIzRERUVFQSIgc3Ryb2tlPSIjMEMxNDE4IiBzdHJva2Utd2lkdGg9IjQuNSIvPgogIDwvZz4KICA8IS0tIEVhcnMgLS0+CiAgPGNpcmNsZSBjeD0iNTYiIGN5PSI5NiIgcj0iMzIiIGZpbGw9IiM4RTk1OTkiIHN0cm9rZT0iIzBDMTQxOCIgc3Ryb2tlLXdpZHRoPSI3Ii8+CiAgPGNpcmNsZSBjeD0iNTYiIGN5PSI5NiIgcj0iMTciIGZpbGw9IiNENUM4QzAiLz4KICA8Y2lyY2xlIGN4PSIxODQiIGN5PSI5NiIgcj0iMzIiIGZpbGw9IiM4RTk1OTkiIHN0cm9rZT0iIzBDMTQxOCIgc3Ryb2tlLXdpZHRoPSI3Ii8+CiAgPGNpcmNsZSBjeD0iMTg0IiBjeT0iOTYiIHI9IjE3IiBmaWxsPSIjRDVDOEMwIi8+CiAgPCEtLSBHcmF5IEhvb2RpZSBib2R5IC0tPgogIDxwYXRoIGQ9Ik02OCAxNTggTDE3MiAxNTggTDE4NiAyMTggTDU0IDIxOCBaIiBmaWxsPSIjNjg3Mjc3IiBzdHJva2U9IiMwQzE0MTgiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwYXRoIGQ9Ik0xMDYgMTY0IEwxMDIgMTk4IE0xMzQgMTY0IEwxMzggMTk4IiBzdHJva2U9IiNGMkI3MDUiIHN0cm9rZS13aWR0aD0iNC41IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cmVjdCB4PSI5MiIgeT0iMTg2IiB3aWR0aD0iNTYiIGhlaWdodD0iMjIiIHJ4PSI4IiBmaWxsPSIjNTI1QjYwIiBzdHJva2U9IiMwQzE0MTgiIHN0cm9rZS13aWR0aD0iNCIvPgogIDwhLS0gSGVhZHBob25lcyBiYW5kIC0tPgogIDxwYXRoIGQ9Ik02MiA4NCBDNjIgMzIsIDE3OCAzMiwgMTc4IDg0IiBmaWxsPSJub25lIiBzdHJva2U9IiMyRDNFNDUiIHN0cm9rZS13aWR0aD0iMTQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0gSGVhZCAtLT4KICA8ZWxsaXBzZSBjeD0iMTIwIiBjeT0iMTE2IiByeD0iNTgiIHJ5PSI1MCIgZmlsbD0iIzhFOTU5OSIgc3Ryb2tlPSIjMEMxNDE4IiBzdHJva2Utd2lkdGg9IjciLz4KICA8IS0tIEJhY2t3YXJkcyByZWQgY2FwIC0tPgogIDxwYXRoIGQ9Ik02OCA5MiBDNzQgNTIsIDE2NiA1MiwgMTcyIDkyIFoiIGZpbGw9IiNCMjIyMjIiIHN0cm9rZT0iIzBDMTQxOCIgc3Ryb2tlLXdpZHRoPSI2LjUiLz4KICA8cmVjdCB4PSIxNDgiIHk9Ijc2IiB3aWR0aD0iMzgiIGhlaWdodD0iMTYiIHJ4PSI4IiBmaWxsPSIjOEExODE4IiBzdHJva2U9IiMwQzE0MTgiIHN0cm9rZS13aWR0aD0iNS41Ii8+CiAgPCEtLSBIZWFkcGhvbmVzIGN1cHMgLS0+CiAgPHJlY3QgeD0iNDQiIHk9Ijg4IiB3aWR0aD0iMjYiIGhlaWdodD0iNDgiIHJ4PSIxMSIgZmlsbD0iIzJBMzk0MCIgc3Ryb2tlPSIjMEMxNDE4IiBzdHJva2Utd2lkdGg9IjYiLz4KICA8cmVjdCB4PSI1MiIgeT0iOTgiIHdpZHRoPSI5IiBoZWlnaHQ9IjI2IiByeD0iNC41IiBmaWxsPSIjMkVFNkE4Ii8+CiAgPHJlY3QgeD0iMTcwIiB5PSI4OCIgd2lkdGg9IjI2IiBoZWlnaHQ9IjQ4IiByeD0iMTEiIGZpbGw9IiMyQTM5NDAiIHN0cm9rZT0iIzBDMTQxOCIgc3Ryb2tlLXdpZHRoPSI2Ii8+CiAgPHJlY3QgeD0iMTc5IiB5PSI5OCIgd2lkdGg9IjkiIGhlaWdodD0iMjYiIHJ4PSI0LjUiIGZpbGw9IiM0REVFRUEiLz4KICA8IS0tIEV5ZXMgLS0+CiAgPGNpcmNsZSBjeD0iOTgiIGN5PSIxMTIiIHI9IjYuNSIgZmlsbD0iIzBDMTQxOCIvPgogIDxjaXJjbGUgY3g9Ijk2IiBjeT0iMTA5LjUiIHI9IjIuNSIgZmlsbD0iI0ZGRkZGRiIvPgogIDxjaXJjbGUgY3g9IjE0MiIgY3k9IjExMiIgcj0iNi41IiBmaWxsPSIjMEMxNDE4Ii8+CiAgPGNpcmNsZSBjeD0iMTQwIiBjeT0iMTA5LjUiIHI9IjIuNSIgZmlsbD0iI0ZGRkZGRiIvPgogIDwhLS0gRXVjYWx5cHR1cyBsZWFmIC0tPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDE0NCAxNDIpIHJvdGF0ZSgtMjApIj4KICAgIDxwYXRoIGQ9Ik0wIDAgQzE0IC0xMiwgMzIgLTgsIDM4IDYgQzIyIDE0LCA4IDEwLCAwIDAgWiIgZmlsbD0iIzJFRTZBOCIgc3Ryb2tlPSIjMEMxNDE4IiBzdHJva2Utd2lkdGg9IjMuNSIvPgogICAgPHBhdGggZD0iTTMgMSBMMjYgNCIgc3Ryb2tlPSIjMEMxNDE4IiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwvZz4KICA8IS0tIE5vc2UgJiBncmluIC0tPgogIDxlbGxpcHNlIGN4PSIxMjAiIGN5PSIxMjYiIHJ4PSIxNiIgcnk9IjIyIiBmaWxsPSIjMUUyODJDIiBzdHJva2U9IiMwQzE0MTgiIHN0cm9rZS13aWR0aD0iNSIvPgogIDxlbGxpcHNlIGN4PSIxMTQiIGN5PSIxMTgiIHJ4PSI0LjUiIHJ5PSI2IiBmaWxsPSIjNEI1QjYzIi8+CiAgPHBhdGggZD0iTTEwMiAxNTIgUTEyMCAxNjIgMTM4IDE1MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMEMxNDE4IiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K" alt="Koala" />
+                <img src="./crew-koala.svg" alt="Koala" />
                 <span>Koala</span>
               </button>
               <button type="button" class="crew-btn" id="btnCrewRaccoon" title="Add Raccoon sticker">
-                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNDAgMjYwIiB3aWR0aD0iMjQwIiBoZWlnaHQ9IjI2MCI+CiAgPCEtLSBTdHJpcGVkIHRhaWwgLS0+CiAgPHBhdGggZD0iTTE2OCAxODggQzIwNiAxODYsIDIxNCAxNDgsIDE5OCAxMzQgQzE4MiAxMjIsIDE2NiAxNTQsIDE1OCAxNzYiIGZpbGw9IiM3RDgyODYiIHN0cm9rZT0iIzBDMTQxOCIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMTgwIDE3NiBMMTk1IDE2MiBNMTg2IDE1OCBMMjAwIDE0NiIgc3Ryb2tlPSIjMUUyNDI4IiBzdHJva2Utd2lkdGg9IjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0gRWFycyAtLT4KICA8cG9seWdvbiBwb2ludHM9IjYyLDg0IDUyLDM4IDk4LDY0IiBmaWxsPSIjN0Q4Mjg2IiBzdHJva2U9IiMwQzE0MTgiIHN0cm9rZS13aWR0aD0iNi41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBvbHlnb24gcG9pbnRzPSI2OCw3OCA2Miw1MCA4OCw2NiIgZmlsbD0iI0Q0Q0NDOCIvPgogIDxwb2x5Z29uIHBvaW50cz0iMTc4LDg0IDE4OCwzOCAxNDIsNjQiIGZpbGw9IiM3RDgyODYiIHN0cm9rZT0iIzBDMTQxOCIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cG9seWdvbiBwb2ludHM9IjE3Miw3OCAxNzgsNTAgMTUyLDY2IiBmaWxsPSIjRDRDQ0M4Ii8+CiAgPCEtLSBCb2R5ICsgQnJvd24gbGVhdGhlciB1dGlsaXR5IHZlc3QgLS0+CiAgPHBhdGggZD0iTTY4IDE1OCBMMTcyIDE1OCBMMTg0IDIzMCBMNTYgMjMwIFoiIGZpbGw9IiM4RTk1OTkiIHN0cm9rZT0iIzBDMTQxOCIgc3Ryb2tlLXdpZHRoPSI3IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTY4IDE1OCBMMTA4IDE1OCBMMTA0IDIxMiBMNjIgMjEyIFoiIGZpbGw9IiM2RTQ0MjciIHN0cm9rZT0iIzBDMTQxOCIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTE3MiAxNTggTDEzMiAxNTggTDEzNiAyMTIgTDE3OCAyMTIgWiIgZmlsbD0iIzZFNDQyNyIgc3Ryb2tlPSIjMEMxNDE4IiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8IS0tIFV0aWxpdHkgYmVsdCArIHBvdWNoZXMgLS0+CiAgPHJlY3QgeD0iNTYiIHk9IjIwNiIgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxNiIgcng9IjYiIGZpbGw9IiM0QTJFMTkiIHN0cm9rZT0iIzBDMTQxOCIgc3Ryb2tlLXdpZHRoPSI1Ii8+CiAgPHJlY3QgeD0iMTA4IiB5PSIyMDMiIHdpZHRoPSIyNCIgaGVpZ2h0PSIyMiIgcng9IjQiIGZpbGw9IiNGMkI3MDUiIHN0cm9rZT0iIzBDMTQxOCIgc3Ryb2tlLXdpZHRoPSI0LjUiLz4KICA8cmVjdCB4PSI2OCIgeT0iMjAyIiB3aWR0aD0iMjIiIGhlaWdodD0iMjQiIHJ4PSI1IiBmaWxsPSIjN0E0QzJBIiBzdHJva2U9IiMwQzE0MTgiIHN0cm9rZS13aWR0aD0iNC41Ii8+CiAgPHJlY3QgeD0iMTUwIiB5PSIyMDIiIHdpZHRoPSIyMiIgaGVpZ2h0PSIyNCIgcng9IjUiIGZpbGw9IiM3QTRDMkEiIHN0cm9rZT0iIzBDMTQxOCIgc3Ryb2tlLXdpZHRoPSI0LjUiLz4KICA8IS0tIEhlYWQgLS0+CiAgPGVsbGlwc2UgY3g9IjEyMCIgY3k9IjExMiIgcng9IjYwIiByeT0iNDgiIGZpbGw9IiM4RTk1OTkiIHN0cm9rZT0iIzBDMTQxOCIgc3Ryb2tlLXdpZHRoPSI3Ii8+CiAgPCEtLSBDaGVlayB0dWZ0cyAtLT4KICA8cG9seWdvbiBwb2ludHM9IjU2LDExOCA0MiwxMDggNTgsMTA0IiBmaWxsPSIjRTNFNkU4IiBzdHJva2U9IiMwQzE0MTgiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwb2x5Z29uIHBvaW50cz0iMTg0LDExOCAxOTgsMTA4IDE4MiwxMDQiIGZpbGw9IiNFM0U2RTgiIHN0cm9rZT0iIzBDMTQxOCIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPCEtLSBSYWNjb29uIGV5ZSBtYXNrIC0tPgogIDxwYXRoIGQ9Ik03MCAxMTIgUTkyIDk0IDEyMCAxMTAgUTE0OCA5NCAxNzAgMTEyIFExNjAgMTMyIDEyMCAxMjQgUTgwIDEzMiA3MCAxMTIgWiIgZmlsbD0iIzFDMjQyOSIgc3Ryb2tlPSIjMEMxNDE4IiBzdHJva2Utd2lkdGg9IjQiLz4KICA8IS0tIEV5ZXMgLS0+CiAgPGNpcmNsZSBjeD0iOTYiIGN5PSIxMTQiIHI9IjciIGZpbGw9IiNGRkZGRkYiLz4KICA8Y2lyY2xlIGN4PSI5NyIgY3k9IjExNCIgcj0iNCIgZmlsbD0iIzBDMTQxOCIvPgogIDxjaXJjbGUgY3g9IjE0NCIgY3k9IjExNCIgcj0iNyIgZmlsbD0iI0ZGRkZGRiIvPgogIDxjaXJjbGUgY3g9IjE0MyIgY3k9IjExNCIgcj0iNCIgZmlsbD0iIzBDMTQxOCIvPgogIDwhLS0gTXV6emxlICYgbm9zZSAtLT4KICA8ZWxsaXBzZSBjeD0iMTIwIiBjeT0iMTM2IiByeD0iMjYiIHJ5PSIxOCIgZmlsbD0iI0U2RTlFQiIgc3Ryb2tlPSIjMEMxNDE4IiBzdHJva2Utd2lkdGg9IjQuNSIvPgogIDxlbGxpcHNlIGN4PSIxMjAiIGN5PSIxMjgiIHJ4PSI5IiByeT0iNyIgZmlsbD0iIzBDMTQxOCIvPgogIDxwYXRoIGQ9Ik0xMDYgMTQxIFExMjAgMTQ5IDEzNCAxMzkiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBDMTQxOCIgc3Ryb2tlLXdpZHRoPSI0IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8IS0tIEJyYXNzIGF2aWF0b3IgZ29nZ2xlcyBwdXNoZWQgdXAgb24gZm9yZWhlYWQgLS0+CiAgPHBhdGggZD0iTTY4IDgyIEwxNzIgODIiIHN0cm9rZT0iIzRBMkUxOSIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8Y2lyY2xlIGN4PSI5NiIgY3k9IjgwIiByPSIyMCIgZmlsbD0iI0I4ODkzQSIgc3Ryb2tlPSIjMEMxNDE4IiBzdHJva2Utd2lkdGg9IjUuNSIvPgogIDxjaXJjbGUgY3g9Ijk2IiBjeT0iODAiIHI9IjEzIiBmaWxsPSIjNERFRUVBIiBzdHJva2U9IiMwQzE0MTgiIHN0cm9rZS13aWR0aD0iMy41Ii8+CiAgPHBhdGggZD0iTTg4IDc0IEw5NiA3MCIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjE0NCIgY3k9IjgwIiByPSIyMCIgZmlsbD0iI0I4ODkzQSIgc3Ryb2tlPSIjMEMxNDE4IiBzdHJva2Utd2lkdGg9IjUuNSIvPgogIDxjaXJjbGUgY3g9IjE0NCIgY3k9IjgwIiByPSIxMyIgZmlsbD0iIzRERUVFQSIgc3Ryb2tlPSIjMEMxNDE4IiBzdHJva2Utd2lkdGg9IjMuNSIvPgogIDxwYXRoIGQ9Ik0xMzYgNzQgTDE0NCA3MCIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxyZWN0IHg9IjExNCIgeT0iNzYiIHdpZHRoPSIxMiIgaGVpZ2h0PSI4IiByeD0iMyIgZmlsbD0iI0I4ODkzQSIgc3Ryb2tlPSIjMEMxNDE4IiBzdHJva2Utd2lkdGg9IjMiLz4KPC9zdmc+Cg==" alt="Raccoon" />
+                <img src="./crew-raccoon.svg" alt="Raccoon" />
                 <span>Raccoon</span>
               </button>
-              <button type="button" class="crew-btn" id="btnCrewTurtle" title="Add Turtle sticker">
-                <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNjAgMjcwIiB3aWR0aD0iMjYwIiBoZWlnaHQ9IjI3MCI+CiAgPCEtLSBPbGl2ZS1ncmVlbiBzaGVsbCBwZWVraW5nIGJlaGluZCAtLT4KICA8ZWxsaXBzZSBjeD0iMTM2IiBjeT0iMTg0IiByeD0iNzQiIHJ5PSI1OCIgZmlsbD0iIzVENzMzNiIgc3Ryb2tlPSIjMEMxNDE4IiBzdHJva2Utd2lkdGg9IjciLz4KICA8cGF0aCBkPSJNOTAgMTU2IFExMzYgMTM4IDE4MiAxNTYgTTc2IDE5MCBRMTM2IDE3MiAxOTYgMTkwIE0xMzYgMTI4IEwxMzYgMjM2IiBmaWxsPSJub25lIiBzdHJva2U9IiMzRDRFMjEiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPCEtLSBMb25nIHdhdnkgZGFyay1icm93biBoYWlyIChiYWNrIGxheWVyKSB3aXRoIGNhcmFtZWwgaGlnaGxpZ2h0cyAtLT4KICA8cGF0aCBkPSJNNjIgODggQzQyIDEyNiwgNDggMTgwLCA2OCAyMDIgQzgyIDE4NCwgODYgMTM4LCA4NiAxMDYgWiIgZmlsbD0iIzNEMjYxOCIgc3Ryb2tlPSIjMEMxNDE4IiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cGF0aCBkPSJNMTc4IDg4IEMyMDIgMTI0LCAxOTggMTgyLCAxNzQgMjA0IEMxNjIgMTg0LCAxNTggMTM4LCAxNTYgMTA2IFoiIGZpbGw9IiMzRDI2MTgiIHN0cm9rZT0iIzBDMTQxOCIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPCEtLSBDYXJhbWVsIGhpZ2hsaWdodCByaWJib25zIC0tPgogIDxwYXRoIGQ9Ik02MiAxMDYgUTUyIDE0NiA2NiAxODQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0I2N0EzRCIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNMTc4IDEwNiBRMTg4IDE0NiAxNzIgMTg2IiBmaWxsPSJub25lIiBzdHJva2U9IiNDNjg5NEEiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPCEtLSBHb2xkZW4tdGFuIHBsYXN0cm9uIGJlbGx5IC0tPgogIDxlbGxpcHNlIGN4PSIxMjIiIGN5PSIxOTYiIHJ4PSI0NiIgcnk9IjQ0IiBmaWxsPSIjRTNDMzdEIiBzdHJva2U9IiMwQzE0MTgiIHN0cm9rZS13aWR0aD0iNi41Ii8+CiAgPHBhdGggZD0iTTg4IDE4NCBMMTU2IDE4NCBNODggMjA2IEwxNTYgMjA2IE0xMjIgMTU0IEwxMjIgMjM4IiBmaWxsPSJub25lIiBzdHJva2U9IiNBNjg2NDYiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPCEtLSBDcm9zc2JvZHkgc3RyYXAgdG8gd2Fpc3QtbGV2ZWwgY3JvY2hldCBwb3VjaCBvbiByaWdodCBzaWRlIC0tPgogIDxwYXRoIGQ9Ik04NCAxNTYgTDE3NiAyMDYiIHN0cm9rZT0iI0E2NUU0NiIgc3Ryb2tlLXdpZHRoPSI5IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KICA8cGF0aCBkPSJNODQgMTU2IEwxNzYgMjA2IiBzdHJva2U9IiMwQzE0MTgiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtZGFzaGFycmF5PSIxMCw2IiBvcGFjaXR5PSIwLjUiLz4KICA8IS0tIExlZnQgJiByaWdodCBncmVlbiB0dXJ0bGUgaGFuZHMgd2l0aCBwaW5rLWFuZC13aGl0ZSBGcmVuY2ggdGlwIG5haWxzIC0tPgogIDxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY0IDE5MCkiPgogICAgPHBhdGggZD0iTTE2IC02IEMtMiAtOCwgLTE2IDYsIC0xMiAyMiBDLTggMzAsIDggMjgsIDIwIDE0IFoiIGZpbGw9IiM1OEE4NUMiIHN0cm9rZT0iIzBDMTQxOCIgc3Ryb2tlLXdpZHRoPSI1LjUiLz4KICAgIDwhLS0gRnJlbmNoIHRpcCBuYWlscyAtLT4KICAgIDxlbGxpcHNlIGN4PSItOCIgY3k9IjEwIiByeD0iNC41IiByeT0iMy41IiBmaWxsPSIjRjRBN0I5IiBzdHJva2U9IiMwQzE0MTgiIHN0cm9rZS13aWR0aD0iMS41Ii8+CiAgICA8cGF0aCBkPSJNLTExIDkgUS04IDYgLTUgOSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPGVsbGlwc2UgY3g9Ii05IiBjeT0iMTkiIHJ4PSI0LjUiIHJ5PSIzLjUiIGZpbGw9IiNGNEE3QjkiIHN0cm9rZT0iIzBDMTQxOCIgc3Ryb2tlLXdpZHRoPSIxLjUiLz4KICAgIDxwYXRoIGQ9Ik0tMTIgMTggUS05IDE1IC02IDE4IiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMiIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPC9nPgogIDwhLS0gRmVldCB3aXRoIHBpbmstYW5kLXdoaXRlIEZyZW5jaCB0aXAgbmFpbHMgLS0+CiAgPGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoOTYgMjQyKSI+CiAgICA8ZWxsaXBzZSBjeD0iMCIgY3k9IjAiIHJ4PSIyMiIgcnk9IjEzIiBmaWxsPSIjNThBODVDIiBzdHJva2U9IiMwQzE0MTgiIHN0cm9rZS13aWR0aD0iNS41Ii8+CiAgICA8ZWxsaXBzZSBjeD0iLTEwIiBjeT0iLTQiIHJ4PSI0IiByeT0iMyIgZmlsbD0iI0Y0QTdCOSIvPgogICAgPHBhdGggZD0iTS0xMyAtNSBRLTEwIC04IC03IC01IiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMS44IiBmaWxsPSJub25lIi8+CiAgICA8ZWxsaXBzZSBjeD0iMCIgY3k9Ii02IiByeD0iNCIgcnk9IjMiIGZpbGw9IiNGNEE3QjkiLz4KICAgIDxwYXRoIGQ9Ik0tMyAtNyBRMCAtMTAgMyAtNyIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjEuOCIgZmlsbD0ibm9uZSIvPgogIDwvZz4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNTAgMjQyKSI+CiAgICA8ZWxsaXBzZSBjeD0iMCIgY3k9IjAiIHJ4PSIyMiIgcnk9IjEzIiBmaWxsPSIjNThBODVDIiBzdHJva2U9IiMwQzE0MTgiIHN0cm9rZS13aWR0aD0iNS41Ii8+CiAgICA8ZWxsaXBzZSBjeD0iMCIgY3k9Ii02IiByeD0iNCIgcnk9IjMiIGZpbGw9IiNGNEE3QjkiLz4KICAgIDxwYXRoIGQ9Ik0tMyAtNyBRMCAtMTAgMyAtNyIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjEuOCIgZmlsbD0ibm9uZSIvPgogICAgPGVsbGlwc2UgY3g9IjEwIiBjeT0iLTQiIHJ4PSI0IiByeT0iMyIgZmlsbD0iI0Y0QTdCOSIvPgogICAgPHBhdGggZD0iTTcgLTUgUTEwIC04IDEzIC01IiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMS44IiBmaWxsPSJub25lIi8+CiAgPC9nPgogIDwhLS0gV2Fpc3QtbGV2ZWwgcG91Y2ggb24gaGVyIHJpZ2h0IHNpZGUgYmVzaWRlIHNoZWxsIHdpdGggeWFybiBiYWxsICYgd29vZGVuIGNyb2NoZXQgaG9vayAtLT4KICA8ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOTQgMjA4KSI+CiAgICA8IS0tIFdvb2RlbiBjcm9jaGV0IGhvb2sgcG9raW5nIG91dCAtLT4KICAgIDxsaW5lIHgxPSI4IiB5MT0iLTI4IiB4Mj0iMjYiIHkyPSItNTYiIHN0cm9rZT0iI0M4OTM1RSIgc3Ryb2tlLXdpZHRoPSI2LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPGxpbmUgeDE9IjgiIHkxPSItMjgiIHgyPSIyNiIgeTI9Ii01NiIgc3Ryb2tlPSIjMEMxNDE4IiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8cGF0aCBkPSJNMjYgLTU2IFEzMSAtNTggMjkgLTUxIiBmaWxsPSJub25lIiBzdHJva2U9IiNDODkzNUUiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgICA8IS0tIENvcmFsLXBpbmsvY3JlYW0geWFybiBiYWxsIC0tPgogICAgPGNpcmNsZSBjeD0iNCIgY3k9Ii0yNCIgcj0iMTgiIGZpbGw9IiNGMDgwODAiIHN0cm9rZT0iIzBDMTQxOCIgc3Ryb2tlLXdpZHRoPSI1Ii8+CiAgICA8cGF0aCBkPSJNLTggLTM0IFE2IC0yMCAxNCAtMzYgTS0xMiAtMjAgUTYgLTI4IDE4IC0xNCBNLTQgLTEwIFE4IC0xNiAxNCAtMjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGRjJFNiIgc3Ryb2tlLXdpZHRoPSIzLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogICAgPCEtLSBQb3VjaCAtLT4KICAgIDxyZWN0IHg9Ii0yMiIgeT0iLTE0IiB3aWR0aD0iNDgiIGhlaWdodD0iMzYiIHJ4PSIxMCIgZmlsbD0iI0E2NUU0NiIgc3Ryb2tlPSIjMEMxNDE4IiBzdHJva2Utd2lkdGg9IjUuNSIvPgogICAgPHBhdGggZD0iTS0yMiAtNCBMMjYgLTQiIHN0cm9rZT0iIzBDMTQxOCIgc3Ryb2tlLXdpZHRoPSI0Ii8+CiAgICA8Y2lyY2xlIGN4PSIyIiBjeT0iMTAiIHI9IjQiIGZpbGw9IiNGMkI3MDUiLz4KICA8L2c+CiAgPCEtLSBGcmllbmRseSBncmVlbiB0dXJ0bGUgaGVhZCAtLT4KICA8ZWxsaXBzZSBjeD0iMTIyIiBjeT0iMTA2IiByeD0iNTIiIHJ5PSI0NCIgZmlsbD0iIzYzQjg2NiIgc3Ryb2tlPSIjMEMxNDE4IiBzdHJva2Utd2lkdGg9IjciLz4KICA8IS0tIE9mZi1jZW50ZXIgcGFydGVkIHdhdnkgZGFyay1icm93biBoYWlyIHdpdGggY2FyYW1lbCBoaWdobGlnaHRzIC0tPgogIDxwYXRoIGQ9Ik02OCAxMDAgQzcwIDUwLCAxNzQgNDgsIDE3NiAxMDAgQzE1OCA3NiwgMTM0IDY2LCAxMDggNjYgQzk0IDY2LCA3OCA4MCwgNjggMTAwIFoiIGZpbGw9IiMzRDI2MTgiIHN0cm9rZT0iIzBDMTQxOCIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBhdGggZD0iTTEwOCA2NiBDMTIyIDUyLCAxNTIgNTQsIDE2OCA4MiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjQzY4OTRBIiBzdHJva2Utd2lkdGg9IjUuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPHBhdGggZD0iTTc2IDg0IFE5MiA2NiAxMDYgNjYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0I2N0EzRCIgc3Ryb2tlLXdpZHRoPSI0LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDwhLS0gRXllcyB3aXRoIGZsdWZmeSBjdXJ2ZWQgYmxhY2sgbGFzaCBleHRlbnNpb25zIC0tPgogIDxjaXJjbGUgY3g9IjEwMiIgY3k9IjEwNiIgcj0iNy41IiBmaWxsPSIjMEMxNDE4Ii8+CiAgPGNpcmNsZSBjeD0iOTkuNSIgY3k9IjEwMyIgcj0iMi42IiBmaWxsPSIjRkZGRkZGIi8+CiAgPHBhdGggZD0iTTkyIDEwMCBROTggOTEgMTA4IDk3IE05MCAxMDIgTDg0IDk1IE05NCA5NyBMOTAgODkgTTEwMSA5NiBMOTkgODgiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBDMTQxOCIgc3Ryb2tlLXdpZHRoPSIzLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxjaXJjbGUgY3g9IjE0NCIgY3k9IjEwNiIgcj0iNy41IiBmaWxsPSIjMEMxNDE4Ii8+CiAgPGNpcmNsZSBjeD0iMTQxLjUiIGN5PSIxMDMiIHI9IjIuNiIgZmlsbD0iI0ZGRkZGRiIvPgogIDxwYXRoIGQ9Ik0xMzggOTcgUTE0OCA5MSAxNTQgMTAwIE0xNTYgMTAyIEwxNjIgOTUgTTE1MiA5NyBMMTU2IDg5IE0xNDUgOTYgTDE0NyA4OCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMEMxNDE4IiBzdHJva2Utd2lkdGg9IjMuMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CiAgPCEtLSBSb3N5IGNoZWVrcyAmIHN3ZWV0IHNtaWxlIC0tPgogIDxlbGxpcHNlIGN4PSI4NiIgY3k9IjEyMCIgcng9IjgiIHJ5PSI0LjUiIGZpbGw9IiNGMDgwODAiIG9wYWNpdHk9IjAuNDUiLz4KICA8ZWxsaXBzZSBjeD0iMTU4IiBjeT0iMTIwIiByeD0iOCIgcnk9IjQuNSIgZmlsbD0iI0YwODA4MCIgb3BhY2l0eT0iMC40NSIvPgogIDxwYXRoIGQ9Ik0xMDggMTI0IFExMjIgMTM1IDEzNiAxMjMiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzBDMTQxOCIgc3Ryb2tlLXdpZHRoPSI0LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K" alt="Turtle" />
-                <span>Turtle</span>
+              <button type="button" class="crew-btn" id="btnCrewTurtle" title="Add Laura's Turtle sticker">
+                <img src="./crew-turtle.svg" alt="Laura Turtle" />
+                <span>Laura Turtle</span>
               </button>
             </div>
           </div>
         </div>
 
-        <div class="card" id="selectedLayerCard">
-          <div class="card-title-row">
-            <h2 class="card-title">🎛 Selected Layer Properties</h2>
-            <span class="pill-info" id="selectedLayerType">None</span>
-          </div>
-          <div id="layerPropsEmpty" class="card-sub" style="margin:0;">Tap a layer on the canvas or add one above to customize text, colors, scale, and rotation.</div>
-          <div id="layerPropsForm" class="hidden">
-            <div class="field" id="propTextWrap">
-              <label for="propText">Text Content</label>
-              <textarea id="propText" rows="2"></textarea>
-            </div>
-            <div class="field-row" id="propBubbleWrap">
-              <div class="field">
-                <label for="propBubbleStyle">Bubble Style</label>
-                <select id="propBubbleStyle">
-                  <option value="round">Round Comic</option>
-                  <option value="jagged">Jagged Shout Burst</option>
-                  <option value="box">Rounded Box</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="propBubbleTail">Tail Side</label>
-                <select id="propBubbleTail">
-                  <option value="left">Left</option>
-                  <option value="center">Center</option>
-                  <option value="right">Right</option>
-                  <option value="none">No Tail</option>
-                </select>
-              </div>
-            </div>
-            <div class="field-row" id="propColorsWrap">
-              <div class="field">
-                <label for="propFillColor">Fill Color</label>
-                <input type="color" id="propFillColor" value="#B22222" />
-              </div>
-              <div class="field">
-                <label for="propTextColor">Text Color</label>
-                <input type="color" id="propTextColor" value="#FFFFFF" />
-              </div>
-              <div class="field">
-                <label for="propStrokeColor">Outline</label>
-                <input type="color" id="propStrokeColor" value="#0B1317" />
-              </div>
-              <div class="field">
-                <label for="propFontFamily">Font</label>
-                <select id="propFontFamily">
-                  <option value="system-ui, -apple-system, sans-serif">Clean Sans</option>
-                  <option value="'Bangers', Impact, 'Arial Black', sans-serif">Bangers Comic</option>
-                  <option value="'Nunito', ui-rounded, system-ui, sans-serif">Nunito Rounded</option>
-                  <option value="Georgia, serif">Editorial Serif</option>
-                  <option value="ui-monospace, monospace">Mono Code</option>
-                </select>
-              </div>
-            </div>
-            <div class="field-row">
-              <div class="field">
-                <label for="propScale">Scale <span class="label-val" id="valPropScale">1.00×</span></label>
-                <input type="range" id="propScale" min="25" max="250" value="100" />
-              </div>
-              <div class="field">
-                <label for="propRotation">Rotate <span class="label-val" id="valPropRotation">0°</span></label>
-                <input type="range" id="propRotation" min="-180" max="180" value="0" />
-              </div>
-            </div>
-            <div class="field-row">
-              <div class="field">
-                <label for="propOpacity">Opacity <span class="label-val" id="valPropOpacity">100%</span></label>
-                <input type="range" id="propOpacity" min="10" max="100" value="100" />
-              </div>
-              <div class="field" id="propUppercaseWrap" style="justify-content:flex-end;">
-                <button type="button" class="btn btn-sm btn-ghost" id="btnToggleUppercase">AA Uppercase: ON</button>
-              </div>
-            </div>
-            <div class="btn-row">
-              <button type="button" class="btn btn-sm btn-ghost" id="btnLayerDup">Duplicate</button>
-              <button type="button" class="btn btn-sm btn-crimson" id="btnLayerDelete">Delete Layer</button>
-            </div>
-          </div>
-        </div>
-
+        <!-- 1-Tap GIF / Motion-Comic Maker -->
         <div class="card">
           <div class="card-title-row">
-            <h2 class="card-title">🗂 Layer Stack</h2>
-            <span class="pill-info" id="layerCountBadge">0 layers</span>
-          </div>
-          <div class="layer-list" id="layerList"></div>
-        </div>
-      </div>
-
-      <!-- TAB 3: SPLASH & MOTION TIMELINE -->
-      <div class="tab-pane" id="pane-motion">
-        <div class="card">
-          <div class="card-title-row">
-            <h2 class="card-title">🎞 Scenes Timeline</h2>
-            <label class="btn btn-sm btn-emerald" for="inputAddScenes" style="cursor:pointer;">
-              + Add Scenes
-              <input type="file" id="inputAddScenes" accept="image/*" multiple class="sr-only" />
+            <h2 class="card-title">🎬 1-Tap GIF / Motion-Comic</h2>
+            <label class="btn btn-sm btn-emerald" for="inputStudioFrames" style="cursor:pointer;">
+              + Add Frames
+              <input type="file" id="inputStudioFrames" accept="image/*" multiple class="sr-only" />
             </label>
           </div>
-          <p class="card-sub">Reorder scenes, tune exact hold durations, and pick Ken Burns motion presets. All rendering runs offline on your device.</p>
-          <div class="field">
-            <label for="inputCrossfade">Crossfade Transition <span class="label-val" id="valCrossfade">0.4s</span></label>
-            <input type="range" id="inputCrossfade" min="0" max="15" value="4" />
-          </div>
-          <div class="scene-list" id="sceneList"></div>
-        </div>
-
-        <div class="card">
-          <div class="card-title-row">
-            <h2 class="card-title">🎵 Local Audio Track (Optional)</h2>
-            <button type="button" class="btn btn-sm btn-ghost" id="btnRemoveAudio" disabled>Remove</button>
-          </div>
-          <label class="dropzone" for="inputAudioFile" style="padding:12px;">
-            <strong id="audioFileLabel">Tap to load MP3 / WAV / M4A / OGG</strong>
-            <span>Trim start/end &amp; fade-out synced with video export</span>
-            <input type="file" id="inputAudioFile" accept="audio/*" class="sr-only" />
-          </label>
-          <div id="audioControls" class="hidden" style="margin-top:10px;">
-            <canvas id="waveformCanvas" class="waveform-canvas" width="380" height="56"></canvas>
-            <div class="field-row" style="margin-top:8px;">
-              <div class="field">
-                <label for="audioStart">Start <span class="label-val" id="valAudioStart">0.0s</span></label>
-                <input type="range" id="audioStart" min="0" max="60" step="0.1" value="0" />
-              </div>
-              <div class="field">
-                <label for="audioEnd">End <span class="label-val" id="valAudioEnd">10.0s</span></label>
-                <input type="range" id="audioEnd" min="0.5" max="60" step="0.1" value="10" />
-              </div>
+          <div class="frame-strip" id="studioFrameStrip"></div>
+          <div class="field-row" style="margin-top:4px;">
+            <div class="field">
+              <label for="studioGifSpeed">Frame Hold <span class="label-val" id="valStudioGifSpeed">1.5s</span></label>
+              <input type="range" id="studioGifSpeed" min="5" max="50" value="15" />
             </div>
             <div class="field">
-              <label for="audioFadeOut">Fade-Out <span class="label-val" id="valAudioFadeOut">0.8s</span></label>
-              <input type="range" id="audioFadeOut" min="0" max="5" step="0.1" value="0.8" />
-            </div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-title-row">
-            <h2 class="card-title">🚀 Export GIF or Video</h2>
-            <span class="pill-info" id="videoFormatBadge">Detecting…</span>
-          </div>
-          <div class="field-row">
-            <div class="field">
-              <label for="gifWidth">GIF Width</label>
-              <select id="gifWidth">
-                <option value="360">360px (Fast / Compact)</option>
-                <option value="480" selected>480px (Balanced)</option>
-                <option value="640">640px (Crisp)</option>
-                <option value="720">720px (HD)</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="gifFps">GIF FPS</label>
-              <select id="gifFps">
-                <option value="8">8 fps</option>
-                <option value="10" selected>10 fps</option>
-                <option value="12">12 fps</option>
-                <option value="15">15 fps</option>
+              <label for="studioTransition">Transition</label>
+              <select id="studioTransition">
+                <option value="crossfade" selected>Crossfade</option>
+                <option value="cut">Hard Cut</option>
+                <option value="pop">Pop / Zoom</option>
+                <option value="sparkles">Subtle Sparkles</option>
               </select>
             </div>
           </div>
-          <div class="btn-grid-2">
-            <button type="button" class="btn btn-primary" id="btnExportGif">⬇ Export Animated GIF</button>
-            <button type="button" class="btn btn-emerald" id="btnExportVideo">⬇ Export Video</button>
+          <div class="btn-grid-3">
+            <button type="button" class="btn btn-sm btn-cyan" id="btnStudioPreviewMotion">▶ Preview</button>
+            <button type="button" class="btn btn-sm btn-primary" id="btnStudioExportGif">⬇ GIF89a</button>
+            <button type="button" class="btn btn-sm btn-emerald" id="btnStudioExportVideo">⬇ Video</button>
           </div>
           <div id="motionExportStatus" class="hidden" style="margin-top:10px;">
             <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;">
@@ -502,148 +213,451 @@
             </div>
             <div class="progress-wrap"><div class="progress-fill" id="motionExportBar"></div></div>
           </div>
-          <p class="card-sub" style="margin:8px 0 0;">GIF export uses a built-in pure-JavaScript encoder (zero CDN required). Video export uses <code>MediaRecorder</code> with your browser's native WebM/MP4 support.</p>
+        </div>
+
+        <!-- Receive Job / Drive Handoff -->
+        <div class="card">
+          <div class="card-title-row">
+            <h2 class="card-title">📥 Receive Job / Drive Handoff</h2>
+            <span class="pill-info">Inbox → Done</span>
+          </div>
+          <p class="card-sub">Open <strong>job.json + images</strong> from Android's picker (<strong>Google Drive → Koaldify App → Inbox</strong> or Files by Google), or paste a recipe below.</p>
+          <div class="btn-grid-2" style="margin-bottom:8px;">
+            <label class="btn btn-primary" for="inputImportJob" style="cursor:pointer;">
+              📂 Import Job
+              <input type="file" id="inputImportJob" accept=".json,application/json,image/*" multiple class="sr-only" />
+            </label>
+            <button type="button" class="btn btn-cyan" id="btnAiHandoff">🤝 1-Tap AI Handoff</button>
+          </div>
+          <div class="field">
+            <label for="pasteJobJson">Paste Job JSON / Recipe</label>
+            <textarea id="pasteJobJson" rows="3" placeholder='{"action":"grid_split","grid":2}'></textarea>
+          </div>
+          <div class="btn-grid-2">
+            <button type="button" class="btn btn-sm btn-emerald" id="btnRunPastedJob">▶ Run Recipe</button>
+            <button type="button" class="btn btn-sm btn-ghost" id="btnExportToDone">💾 Export to Done</button>
+          </div>
+          <div id="jobStatusLog" class="callout hidden" style="margin-top:8px;font-size:11.5px;"></div>
         </div>
       </div>
 
-      <!-- TAB 4: KITS, PROJECTS & SETTINGS -->
-      <div class="tab-pane" id="pane-kits">
+      <!-- ==================== TAB 2: AI (LIVE GEMINI API) ==================== -->
+      <div class="tab-pane" id="pane-ai">
         <div class="card">
           <div class="card-title-row">
-            <h2 class="card-title">💾 Local Projects</h2>
-            <span class="pill-info" id="storageBackendBadge">IndexedDB</span>
+            <h2 class="card-title">🔑 Gemini API Key (BYOK)</h2>
+            <span class="pill-info"><span class="ai-status-dot" id="aiStatusDot"></span><span id="aiStatusText">No key</span></span>
+          </div>
+          <div class="callout" style="margin-bottom:10px;">
+            Your key from <strong>aistudio.google.com</strong> stays strictly in <code>localStorage</code> on this device (never hardcoded in source). Note: the API uses a <strong>separate quota</strong> from Gemini App subscriptions — text, vision, and recipes work on the free tier, while API image/video generation requires billing.
           </div>
           <div class="field">
-            <label for="projectNameInput">Project Name</label>
-            <input type="text" id="projectNameInput" value="Koaldify Draft" />
+            <label for="geminiApiKeyInput">Google AI Studio API Key</label>
+            <div style="display:flex;gap:6px;">
+              <input type="password" id="geminiApiKeyInput" placeholder="AIza..." autocomplete="off" />
+              <button type="button" class="btn btn-sm btn-ghost" id="btnToggleGeminiKey">Show</button>
+            </div>
           </div>
-          <div class="btn-grid-2" style="margin-bottom:8px;">
-            <button type="button" class="btn btn-primary" id="btnSaveProject">Save Project</button>
-            <button type="button" class="btn btn-ghost" id="btnNewProject">New Blank</button>
+          <div class="field">
+            <label for="geminiModelInput">Model ID (Editable)</label>
+            <input type="text" id="geminiModelInput" value="gemini-2.5-flash" />
           </div>
-          <div class="btn-grid-2" style="margin-bottom:10px;">
-            <button type="button" class="btn btn-sm btn-ghost" id="btnExportJson">Export JSON Backup</button>
-            <label class="btn btn-sm btn-ghost" for="inputImportJson" style="cursor:pointer;">
-              Import JSON Backup
-              <input type="file" id="inputImportJson" accept="application/json,.json" class="sr-only" />
-            </label>
+          <div class="btn-grid-3">
+            <button type="button" class="btn btn-sm btn-primary" id="btnSaveGeminiKey">Save Key</button>
+            <button type="button" class="btn btn-sm btn-emerald" id="btnTestGemini">Test</button>
+            <button type="button" class="btn btn-sm btn-crimson" id="btnClearGeminiKey">Clear</button>
           </div>
-          <div class="project-list" id="projectList"></div>
         </div>
 
         <div class="card">
           <div class="card-title-row">
-            <h2 class="card-title">🎨 Reusable Brand Kits</h2>
-            <button type="button" class="btn btn-sm btn-emerald" id="btnToggleNewKit">+ New Kit</button>
+            <h2 class="card-title">✨ One-Tap AI Actions</h2>
           </div>
-          <div id="newKitForm" class="hidden" style="margin-bottom:12px;padding:10px;border-radius:12px;background:var(--surface-input);border:2px solid var(--ink);">
-            <div class="field">
-              <label for="kitNameInput">Kit Name</label>
-              <input type="text" id="kitNameInput" placeholder="My Indie App Palette" />
+          <div class="btn-grid-2" style="margin-bottom:10px;">
+            <button type="button" class="btn btn-cyan" id="btnAiAnalyze">🔍 Analyze Image</button>
+            <button type="button" class="btn btn-emerald" id="btnAiPolish">🎨 Suggest Polish/Crop</button>
+            <button type="button" class="btn btn-primary" id="btnAiRecipe">🎬 Make job.json Recipe</button>
+            <button type="button" class="btn btn-terracotta" id="btnAiCaption">✍️ Write App Caption</button>
+          </div>
+          <div class="field">
+            <label for="aiExtraNotes">Optional Notes / Prompt Guidance</label>
+            <input type="text" id="aiExtraNotes" placeholder="e.g., punchy Play Store promo for F.I.T.I.L.D.I.M." />
+          </div>
+          <div id="aiResponseBox" class="ai-output hidden"></div>
+          <div class="btn-grid-2 hidden" id="aiResponseActions" style="margin-top:8px;">
+            <button type="button" class="btn btn-sm btn-emerald" id="btnApplyAiRecipe" disabled>⚡ Apply Recipe to Studio</button>
+            <button type="button" class="btn btn-sm btn-ghost" id="btnCopyAiOutput">📋 Copy Text</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== TAB 3: ADVANCED ==================== -->
+      <div class="tab-pane" id="pane-advanced">
+        <!-- Custom Size, Fit/Fill & Manual Enhancement Sliders -->
+        <details class="comic-details" open>
+          <summary>📐 Frame, Fill &amp; Manual Sliders</summary>
+          <div class="details-body">
+            <div class="field-row">
+              <div class="field">
+                <label for="inputCanvasW">Custom Width (px)</label>
+                <input type="number" id="inputCanvasW" min="64" max="4096" step="1" value="1080" />
+              </div>
+              <div class="field">
+                <label for="inputCanvasH">Custom Height (px)</label>
+                <input type="number" id="inputCanvasH" min="64" max="4096" step="1" value="1350" />
+              </div>
             </div>
+            <button type="button" class="btn btn-sm btn-ghost" id="btnApplyCustomSize" style="width:100%;">Apply Custom W×H</button>
+
+            <div class="segmented">
+              <button type="button" id="btnModeFit" class="active">Zero-Crop Fit</button>
+              <button type="button" id="btnModeFill">Fill / Zoom</button>
+            </div>
+
+            <div id="fitOptionsBox">
+              <div class="field">
+                <label for="selectBgType">Background Fill Type</label>
+                <select id="selectBgType">
+                  <option value="edge">Auto Edge-Sampled Color</option>
+                  <option value="solid">Custom Solid Color</option>
+                  <option value="gradient">Two-Color Gradient</option>
+                  <option value="blur">Blurred Background Copy</option>
+                </select>
+              </div>
+              <div id="bgSolidControls" class="hidden">
+                <div class="color-row" style="margin-bottom:8px;">
+                  <input type="color" id="inputBgColor1" value="#1C2E35" aria-label="Background Color" />
+                  <input type="text" id="inputBgHex1" value="#1C2E35" style="width:105px;" aria-label="Hex Color" />
+                  <button type="button" class="btn btn-sm btn-ghost" id="btnBgEyedrop">💧 Pick</button>
+                </div>
+                <div class="color-row" id="quickPaletteSwatches1"></div>
+              </div>
+              <div id="bgGradientControls" class="hidden">
+                <div class="field-row">
+                  <div class="field"><label for="inputBgGradA">Color A</label><input type="color" id="inputBgGradA" value="#122026" /></div>
+                  <div class="field"><label for="inputBgGradB">Color B</label><input type="color" id="inputBgGradB" value="#2A434D" /></div>
+                </div>
+                <div class="field">
+                  <label for="inputGradAngle">Angle <span class="label-val" id="valGradAngle">135°</span></label>
+                  <input type="range" id="inputGradAngle" min="0" max="360" value="135" />
+                </div>
+              </div>
+              <div id="bgBlurControls" class="hidden">
+                <div class="field">
+                  <label for="inputBgBlur">Blur Intensity <span class="label-val" id="valBgBlur">28px</span></label>
+                  <input type="range" id="inputBgBlur" min="6" max="60" value="28" />
+                </div>
+              </div>
+            </div>
+
+            <div id="fillOptionsBox" class="hidden">
+              <div class="field"><label for="inputFillScale">Zoom Scale <span class="label-val" id="valFillScale">1.00×</span></label><input type="range" id="inputFillScale" min="100" max="300" value="100" /></div>
+              <div class="field"><label for="inputFillPanX">Pan X <span class="label-val" id="valFillPanX">0%</span></label><input type="range" id="inputFillPanX" min="-100" max="100" value="0" /></div>
+              <div class="field"><label for="inputFillPanY">Pan Y <span class="label-val" id="valFillPanY">0%</span></label><input type="range" id="inputFillPanY" min="-100" max="100" value="0" /></div>
+            </div>
+
+            <div style="border-top:2px solid var(--ink);padding-top:8px;">
+              <div class="card-title-row" style="margin-bottom:6px;">
+                <span style="font-weight:800;font-size:12.5px;color:var(--cyan);">Image Enhancements</span>
+                <button type="button" class="btn btn-sm btn-ghost" id="btnResetFilters">Reset</button>
+              </div>
+              <div class="field"><label for="fltBrightness">Brightness <span class="label-val" id="valBrightness">0</span></label><input type="range" id="fltBrightness" min="-100" max="100" value="0" /></div>
+              <div class="field"><label for="fltContrast">Contrast <span class="label-val" id="valContrast">0</span></label><input type="range" id="fltContrast" min="-100" max="100" value="0" /></div>
+              <div class="field"><label for="fltSaturation">Saturation <span class="label-val" id="valSaturation">0</span></label><input type="range" id="fltSaturation" min="-100" max="100" value="0" /></div>
+              <div class="field"><label for="fltSharpness">Sharpness (3×3) <span class="label-val" id="valSharpness">0</span></label><input type="range" id="fltSharpness" min="0" max="100" value="0" /></div>
+              <div class="field"><label for="fltWarmth">Warmth <span class="label-val" id="valWarmth">0</span></label><input type="range" id="fltWarmth" min="-100" max="100" value="0" /></div>
+              <div class="field"><label for="fltVignette">Vignette <span class="label-val" id="valVignette">0</span></label><input type="range" id="fltVignette" min="0" max="100" value="0" /></div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Overlays & Spot Retouch -->
+        <details class="comic-details">
+          <summary>💬 Overlays, Bubbles &amp; Spot Retouch</summary>
+          <div class="details-body">
+            <div class="btn-row" style="justify-content:space-between;">
+              <button type="button" class="btn btn-sm btn-ghost" id="btnUndo" disabled>↩ Undo</button>
+              <button type="button" class="btn btn-sm btn-ghost" id="btnRedo" disabled>↪ Redo</button>
+            </div>
+            <div class="segmented">
+              <button type="button" id="btnToolLayers" class="active">✋ Move Layers</button>
+              <button type="button" id="btnToolPaint">🖌 Spot Retouch</button>
+            </div>
+            <div id="retouchControls" class="hidden">
+              <div class="color-row" style="margin-bottom:8px;">
+                <input type="color" id="brushColor" value="#1C2E35" aria-label="Brush Color" />
+                <button type="button" class="btn btn-sm btn-ghost" id="btnBrushEyedrop">💧 Sample</button>
+                <button type="button" class="btn btn-sm btn-crimson" id="btnClearStrokes">Clear Paint</button>
+              </div>
+              <div class="field"><label for="brushSize">Brush Size <span class="label-val" id="valBrushSize">28px</span></label><input type="range" id="brushSize" min="4" max="120" value="28" /></div>
+              <div class="field"><label for="brushHardness">Hardness <span class="label-val" id="valBrushHardness">65%</span></label><input type="range" id="brushHardness" min="5" max="100" value="65" /></div>
+            </div>
+            <div class="btn-grid-2">
+              <button type="button" class="btn btn-sm btn-emerald" id="btnAddText">T Text</button>
+              <button type="button" class="btn btn-sm btn-primary" id="btnAddBubble">💬 Speech Bubble</button>
+              <button type="button" class="btn btn-sm btn-crimson" id="btnAddBanner">🏷 Promo Banner</button>
+              <label class="btn btn-sm btn-ghost" for="inputAddSticker" style="cursor:pointer;">
+                🧩 PNG Sticker
+                <input type="file" id="inputAddSticker" accept="image/*" class="sr-only" />
+              </label>
+            </div>
+            <div id="selectedLayerCard">
+              <div class="card-title-row" style="margin-bottom:6px;">
+                <span style="font-size:12px;font-weight:800;color:var(--gold);">Selected Layer</span>
+                <span class="pill-info" id="selectedLayerType">None</span>
+              </div>
+              <div id="layerPropsEmpty" class="card-sub" style="margin:0;">Tap a layer on canvas or add one above.</div>
+              <div id="layerPropsForm" class="hidden">
+                <div class="field" id="propTextWrap"><label for="propText">Text Content</label><textarea id="propText" rows="2"></textarea></div>
+                <div class="field-row" id="propBubbleWrap">
+                  <div class="field"><label for="propBubbleStyle">Style</label><select id="propBubbleStyle"><option value="round">Round</option><option value="jagged">Shout Burst</option><option value="box">Rounded Box</option></select></div>
+                  <div class="field"><label for="propBubbleTail">Tail</label><select id="propBubbleTail"><option value="left">Left</option><option value="center">Center</option><option value="right">Right</option><option value="none">None</option></select></div>
+                </div>
+                <div class="field-row" id="propColorsWrap">
+                  <div class="field"><label for="propFillColor">Fill</label><input type="color" id="propFillColor" value="#B22222" /></div>
+                  <div class="field"><label for="propTextColor">Text</label><input type="color" id="propTextColor" value="#FFFFFF" /></div>
+                  <div class="field"><label for="propStrokeColor">Outline</label><input type="color" id="propStrokeColor" value="#0C1418" /></div>
+                  <div class="field">
+                    <label for="propFontFamily">Font</label>
+                    <select id="propFontFamily">
+                      <option value="'Bangers', Impact, 'Arial Black', sans-serif">Bangers Comic</option>
+                      <option value="'Nunito', ui-rounded, system-ui, sans-serif">Nunito Rounded</option>
+                      <option value="system-ui, -apple-system, sans-serif">Clean Sans</option>
+                      <option value="Georgia, serif">Editorial Serif</option>
+                      <option value="ui-monospace, monospace">Mono Code</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field-row">
+                  <div class="field"><label for="propScale">Scale <span class="label-val" id="valPropScale">1.00×</span></label><input type="range" id="propScale" min="25" max="250" value="100" /></div>
+                  <div class="field"><label for="propRotation">Rotate <span class="label-val" id="valPropRotation">0°</span></label><input type="range" id="propRotation" min="-180" max="180" value="0" /></div>
+                </div>
+                <div class="field-row">
+                  <div class="field"><label for="propOpacity">Opacity <span class="label-val" id="valPropOpacity">100%</span></label><input type="range" id="propOpacity" min="10" max="100" value="100" /></div>
+                  <div class="field" id="propUppercaseWrap" style="justify-content:flex-end;"><button type="button" class="btn btn-sm btn-ghost" id="btnToggleUppercase">AA Uppercase: ON</button></div>
+                </div>
+                <div class="btn-row">
+                  <button type="button" class="btn btn-sm btn-ghost" id="btnLayerDup">Duplicate</button>
+                  <button type="button" class="btn btn-sm btn-crimson" id="btnLayerDelete">Delete</button>
+                </div>
+              </div>
+            </div>
+            <div>
+              <div class="card-title-row" style="margin-bottom:6px;">
+                <span style="font-size:12px;font-weight:800;">Layer Stack</span>
+                <span class="pill-info" id="layerCountBadge">0 layers</span>
+              </div>
+              <div class="layer-list" id="layerList"></div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Fine-Grained Motion Timeline & Audio -->
+        <details class="comic-details">
+          <summary>🎞 Fine-Grained Timeline &amp; Audio</summary>
+          <div class="details-body">
             <div class="field">
-              <label>Palette Colors (Brand Swatches)</label>
-              <div class="color-row">
+              <label for="inputCrossfade">Crossfade Transition <span class="label-val" id="valCrossfade">0.4s</span></label>
+              <input type="range" id="inputCrossfade" min="0" max="15" value="4" />
+            </div>
+            <div class="scene-list" id="sceneList"></div>
+            <div style="border-top:2px solid var(--ink);padding-top:8px;">
+              <div class="card-title-row" style="margin-bottom:6px;">
+                <span style="font-size:12.5px;font-weight:800;color:var(--emerald);">Optional Local Audio Track</span>
+                <button type="button" class="btn btn-sm btn-ghost" id="btnRemoveAudio" disabled>Remove</button>
+              </div>
+              <label class="dropzone" for="inputAudioFile" style="padding:10px;">
+                <strong id="audioFileLabel">Tap to load MP3 / WAV / M4A / OGG</strong>
+                <span>Synced with Video export</span>
+                <input type="file" id="inputAudioFile" accept="audio/*" class="sr-only" />
+              </label>
+              <div id="audioControls" class="hidden" style="margin-top:8px;">
+                <canvas id="waveformCanvas" class="waveform-canvas" width="380" height="56"></canvas>
+                <div class="field-row" style="margin-top:8px;">
+                  <div class="field"><label for="audioStart">Start <span class="label-val" id="valAudioStart">0.0s</span></label><input type="range" id="audioStart" min="0" max="60" step="0.1" value="0" /></div>
+                  <div class="field"><label for="audioEnd">End <span class="label-val" id="valAudioEnd">10.0s</span></label><input type="range" id="audioEnd" min="0.5" max="60" step="0.1" value="10" /></div>
+                </div>
+                <div class="field"><label for="audioFadeOut">Fade-Out <span class="label-val" id="valAudioFadeOut">0.8s</span></label><input type="range" id="audioFadeOut" min="0" max="5" step="0.1" value="0.8" /></div>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="gifWidth">GIF Width</label>
+                <select id="gifWidth">
+                  <option value="360">360px (Fast)</option>
+                  <option value="480" selected>480px (Balanced)</option>
+                  <option value="640">640px (Crisp)</option>
+                  <option value="720">720px (HD)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="gifFps">GIF FPS</label>
+                <select id="gifFps">
+                  <option value="8">8 fps</option>
+                  <option value="10" selected>10 fps</option>
+                  <option value="12">12 fps</option>
+                  <option value="15">15 fps</option>
+                </select>
+              </div>
+            </div>
+            <div class="card-title-row" style="margin-bottom:0;">
+              <span class="pill-info" id="videoFormatBadge">Detecting…</span>
+              <div class="btn-row">
+                <button type="button" class="btn btn-sm btn-primary" id="btnExportGif">⬇ GIF</button>
+                <button type="button" class="btn btn-sm btn-emerald" id="btnExportVideo">⬇ Video</button>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Export Settings -->
+        <details class="comic-details">
+          <summary>💾 Export Format &amp; Quality</summary>
+          <div class="details-body">
+            <div class="field-row">
+              <div class="field">
+                <label for="exportFormat">Format</label>
+                <select id="exportFormat">
+                  <option value="image/png">PNG (Lossless)</option>
+                  <option value="image/jpeg">JPEG</option>
+                  <option value="image/webp">WebP</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="exportFilename">Filename</label>
+                <input type="text" id="exportFilename" value="koaldify-edit" />
+              </div>
+            </div>
+            <div class="field hidden" id="exportQualityRow">
+              <label for="exportQuality">Quality <span class="label-val" id="valExportQuality">95%</span></label>
+              <input type="range" id="exportQuality" min="10" max="100" value="95" />
+            </div>
+            <button type="button" class="btn btn-primary" id="btnExportImage" style="width:100%;">⬇ Download Full-Res Image</button>
+          </div>
+        </details>
+
+        <!-- Brand Kits -->
+        <details class="comic-details">
+          <summary>🎨 Brand Kits</summary>
+          <div class="details-body">
+            <div class="card-title-row" style="margin-bottom:0;">
+              <span class="card-sub" style="margin:0;">Tap Apply to switch Studio palette swatches.</span>
+              <button type="button" class="btn btn-sm btn-emerald" id="btnToggleNewKit">+ New Kit</button>
+            </div>
+            <div id="newKitForm" class="hidden" style="padding:10px;border-radius:12px;background:var(--surface-input);border:2px solid var(--ink);">
+              <div class="field"><label for="kitNameInput">Kit Name</label><input type="text" id="kitNameInput" placeholder="My App Palette" /></div>
+              <div class="color-row" style="margin-bottom:8px;">
                 <input type="color" id="kitCol1" value="#1C2E35" />
                 <input type="color" id="kitCol2" value="#F2B705" />
                 <input type="color" id="kitCol3" value="#2EE6A8" />
                 <input type="color" id="kitCol4" value="#B22222" />
               </div>
-            </div>
-            <div class="field">
-              <label for="kitFontInput">Default Font</label>
-              <select id="kitFontInput">
-                <option value="system-ui, -apple-system, sans-serif">Clean Sans</option>
-                <option value="'Bangers', Impact, 'Arial Black', sans-serif">Bangers Comic</option>
+              <div class="field">
+                <label for="kitFontInput">Default Font</label>
+                <select id="kitFontInput">
+                  <option value="'Bangers', Impact, 'Arial Black', sans-serif">Bangers Comic</option>
                   <option value="'Nunito', ui-rounded, system-ui, sans-serif">Nunito Rounded</option>
-                <option value="Georgia, serif">Editorial Serif</option>
-                <option value="ui-monospace, monospace">Mono Code</option>
-              </select>
-            </div>
-            <div class="btn-row">
-              <button type="button" class="btn btn-sm btn-primary" id="btnSaveKit">Save Kit</button>
-              <button type="button" class="btn btn-sm btn-ghost" id="btnCancelKit">Cancel</button>
-            </div>
-          </div>
-          <div class="kit-list" id="kitList"></div>
-        </div>
-
-        <div class="card">
-          <div class="card-title-row">
-            <h2 class="card-title">🔑 BYOK Multi-Provider AI Router</h2>
-            <span class="pill-info">Optional</span>
-          </div>
-          <div class="callout" style="margin-bottom:10px;">
-            Core studio features work <strong>100% offline with zero API keys</strong>. Keys below are stored locally on your device only and are never sent anywhere automatically.
-          </div>
-          <div class="field">
-            <label for="aiPrimaryProvider">Active Primary Provider</label>
-            <select id="aiPrimaryProvider">
-              <option value="gemini">Google Gemini</option>
-              <option value="openai">OpenAI</option>
-              <option value="replicate">Replicate</option>
-              <option value="fal">fal.ai</option>
-              <option value="custom">Custom OpenAI-Compatible / Local</option>
-            </select>
-          </div>
-          <div class="provider-list" id="providerList"></div>
-          <button type="button" class="btn btn-sm btn-primary" id="btnSaveAiSettings" style="width:100%;margin-top:8px;">Save Local AI Settings</button>
-        </div>
-
-        <div class="card">
-          <div class="card-title-row">
-            <h2 class="card-title">🐨 Other Apps by This Dev</h2>
-            <span class="pill-info" id="exportCounterBadge">0 exports</span>
-          </div>
-          <p class="card-sub">Koaldify Edits is free, ad-free, and watermark-free. Check out the developer's other indie apps when you have a moment:</p>
-          <div style="display:flex;flex-direction:column;gap:8px;">
-            <div class="promo-app-card">
-              <div>
-                <div class="promo-app-title">F.I.T.I.L.D.I.M.</div>
-                <div class="promo-app-desc">Real-time live captions &amp; translation built for everyday clarity.</div>
+                  <option value="system-ui, -apple-system, sans-serif">Clean Sans</option>
+                  <option value="Georgia, serif">Editorial Serif</option>
+                </select>
               </div>
+              <div class="btn-row">
+                <button type="button" class="btn btn-sm btn-primary" id="btnSaveKit">Save Kit</button>
+                <button type="button" class="btn btn-sm btn-ghost" id="btnCancelKit">Cancel</button>
+              </div>
+            </div>
+            <div class="kit-list" id="kitList"></div>
+          </div>
+        </details>
+
+        <!-- Local Projects & Backups -->
+        <details class="comic-details">
+          <summary>🗂 Saved Projects &amp; Backups</summary>
+          <div class="details-body">
+            <div class="card-title-row" style="margin-bottom:0;">
+              <span class="pill-info" id="storageBackendBadge">IndexedDB</span>
+              <button type="button" class="btn btn-sm btn-ghost" id="btnNewProject">New Blank</button>
+            </div>
+            <div class="field"><label for="projectNameInput">Project Name</label><input type="text" id="projectNameInput" value="Koaldify Draft" /></div>
+            <div class="btn-grid-2">
+              <button type="button" class="btn btn-sm btn-primary" id="btnSaveProject">Save Project</button>
+              <button type="button" class="btn btn-sm btn-ghost" id="btnExportJson">Export JSON</button>
+            </div>
+            <label class="btn btn-sm btn-ghost" for="inputImportJson" style="cursor:pointer;">
+              Import JSON Backup
+              <input type="file" id="inputImportJson" accept="application/json,.json" class="sr-only" />
+            </label>
+            <div class="project-list" id="projectList"></div>
+          </div>
+        </details>
+
+        <!-- Setup & Drive Guide -->
+        <details class="comic-details">
+          <summary>📘 Setup &amp; Drive Guide</summary>
+          <div class="details-body guide-block">
+            <h4>Android Chrome PWA (Pixel 9 Pro)</h4>
+            <ol>
+              <li>Open your deployed HTTPS URL in Chrome.</li>
+              <li>Tap <strong>⋮ → Install app / Add to Home screen</strong>.</li>
+              <li>Share any image from Google Photos or Files straight to <strong>Koaldify Edits</strong>.</li>
+            </ol>
+            <h4>Android APK Install (Optional)</h4>
+            <p class="card-sub" style="margin:0;">Run <strong>Actions → Build Android APK</strong> in GitHub to download <code>app-debug.apk</code> (or a signed release APK via GitHub Secrets). See <code>README_APK.md</code>.</p>
+            <h4>iPhone Safari</h4>
+            <ol>
+              <li>Open the URL in Safari, tap <strong>Share → Add to Home Screen</strong>.</li>
+            </ol>
+            <h4>Windows Chrome Local Folder</h4>
+            <ol>
+              <li>Install via Chrome's address bar icon and drag/drop files directly from File Explorer or Google Drive for Desktop.</li>
+            </ol>
+            <h4>Google Drive Mailbox (Koaldify App)</h4>
+            <ol>
+              <li>Put source images or <code>job.json</code> into <strong>Koaldify App → Inbox</strong>.</li>
+              <li>In <strong>Studio → Import Job</strong>, pick them through Android's built-in Google Drive picker.</li>
+              <li>Tap <strong>Save / Export to Done</strong> and drop results into <strong>Koaldify App → Done</strong>.</li>
+            </ol>
+            <h4>Privacy &amp; API Key Safety</h4>
+            <p class="card-sub" style="margin:0;">Core editing runs 100% offline. Optional Gemini API keys live strictly in <code>localStorage</code> on your device and are never hardcoded or sent anywhere except Google's Gemini endpoint when you tap an AI button.</p>
+          </div>
+        </details>
+
+        <!-- Other Apps by This Dev -->
+        <details class="comic-details">
+          <summary>🐨 Other Apps by This Dev</summary>
+          <div class="details-body">
+            <div class="card-title-row" style="margin-bottom:0;">
+              <span class="card-sub" style="margin:0;">100% free &amp; watermark-free.</span>
+              <span class="pill-info" id="exportCounterBadge">0 exports</span>
+            </div>
+            <div class="promo-app-card">
+              <div><div class="promo-app-title">F.I.T.I.L.D.I.M.</div><div class="promo-app-desc">Live captions &amp; translation built for real conversations.</div></div>
               <span class="pill-info pill-accent">Mobile</span>
             </div>
             <div class="promo-app-card">
-              <div>
-                <div class="promo-app-title">DJ's Trivia Party</div>
-                <div class="promo-app-desc">Fast, fun custom trivia nights for friends and game hosts.</div>
-              </div>
+              <div><div class="promo-app-title">DJ's Trivia Party</div><div class="promo-app-desc">Fast, fun custom trivia nights for friends and game hosts.</div></div>
               <span class="pill-info">Web</span>
             </div>
-            <div class="promo-app-card">
-              <div>
-                <div class="promo-app-title">Upcoming Releases</div>
-                <div class="promo-app-desc">More indie creator tools &amp; koala-branded apps coming soon.</div>
-              </div>
-              <span class="pill-info">Soon</span>
-            </div>
-          </div>
-          <div class="btn-row" style="margin-top:10px;">
             <button type="button" class="btn btn-sm btn-ghost" id="btnResetPromoState">Reset Promo Prompt</button>
           </div>
-        </div>
+        </details>
       </div>
     </section>
   </main>
 
-  <!-- Mobile Bottom Navigation Bar -->
-  <nav class="bottom-nav" aria-label="Primary Mobile Navigation">
-    <button type="button" class="bottom-nav-btn active" data-tab="frame">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 3v18M15 3v18M3 9h18M3 15h18" opacity="0.45"/></svg>
-      <span>Frame</span>
+  <!-- Mobile 3-Tab Bottom Navigation Bar -->
+  <nav class="bottom-nav nav-3" aria-label="Primary Mobile Navigation">
+    <button type="button" class="bottom-nav-btn active" data-tab="studio">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      <span>Studio</span>
     </button>
-    <button type="button" class="bottom-nav-btn" data-tab="layers">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-      <span>Layers</span>
+    <button type="button" class="bottom-nav-btn" data-tab="ai">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="12" rx="3"/><path d="M12 2v6"/><circle cx="9" cy="14" r="1.5" fill="currentColor"/><circle cx="15" cy="14" r="1.5" fill="currentColor"/></svg>
+      <span>AI</span>
     </button>
-    <button type="button" class="bottom-nav-btn" data-tab="motion">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polygon points="10,9 15,12 10,15" fill="currentColor"/></svg>
-      <span>Motion</span>
-    </button>
-    <button type="button" class="bottom-nav-btn" data-tab="kits">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-      <span>Kits</span>
+    <button type="button" class="bottom-nav-btn" data-tab="advanced">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+      <span>Advanced</span>
     </button>
   </nav>
 
@@ -656,24 +670,9 @@
       <h3 id="promoModalTitle">💛 Thanks for creating with Koaldify Edits!</h3>
       <p>You just completed <strong id="promoExportCount">3</strong> exports — 100% free, ad-free, and watermark-free. If this studio saved you time, feel free to check out my other indie apps:</p>
       <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;">
-        <div class="promo-app-card">
-          <div>
-            <div class="promo-app-title">F.I.T.I.L.D.I.M.</div>
-            <div class="promo-app-desc">Live captions &amp; translation app built for real conversations.</div>
-          </div>
-        </div>
-        <div class="promo-app-card">
-          <div>
-            <div class="promo-app-title">DJ's Trivia Party</div>
-            <div class="promo-app-desc">Lively custom trivia nights for friends &amp; parties.</div>
-          </div>
-        </div>
-        <div class="promo-app-card">
-          <div>
-            <div class="promo-app-title">Upcoming Koaldify Apps</div>
-            <div class="promo-app-desc">More handy creator tools and games on the way.</div>
-          </div>
-        </div>
+        <div class="promo-app-card"><div><div class="promo-app-title">F.I.T.I.L.D.I.M.</div><div class="promo-app-desc">Live captions &amp; translation app built for real conversations.</div></div></div>
+        <div class="promo-app-card"><div><div class="promo-app-title">DJ's Trivia Party</div><div class="promo-app-desc">Lively custom trivia nights for friends &amp; parties.</div></div></div>
+        <div class="promo-app-card"><div><div class="promo-app-title">Upcoming Koaldify Apps</div><div class="promo-app-desc">More handy creator tools and games on the way.</div></div></div>
       </div>
       <div class="btn-grid-2">
         <button type="button" class="btn btn-primary" id="btnPromoLater">Maybe Later</button>

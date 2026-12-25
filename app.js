@@ -414,7 +414,7 @@
   };
 
   const state = {
-    activeTab: 'frame',
+    activeTab: 'studio',
     projectId: 'proj_' + Date.now(),
     projectName: 'Koaldify Draft',
     canvasW: 1080,
@@ -1050,7 +1050,7 @@
       });
     }
 
-    if (isSelected && state.activeTab === 'layers' && !state.isExporting) {
+    if (isSelected && !state.cropActive && !state.isExporting) {
       ctx.globalAlpha = 1;
       ctx.strokeStyle = '#2EE6A8';
       ctx.lineWidth = 4 / (layer.scale || 1);
@@ -1308,30 +1308,37 @@
   studioCanvas.addEventListener('pointercancel', endPointer);
 
   /* ---------- Tab Navigation ---------- */
-  function switchTab(tab) {
-    state.activeTab = tab;
-    document.querySelectorAll('.desktop-tab-btn, .bottom-nav-btn').forEach((btn) => {
-      btn.classList.toggle('active', btn.dataset.tab === tab);
-    });
-    document.querySelectorAll('.tab-pane').forEach((pane) => {
-      pane.classList.toggle('active', pane.id === `pane-${tab}`);
-    });
-
-    const isMotion = tab === 'motion';
+  function setStageMode(isMotion) {
     studioCanvas.classList.toggle('hidden', isMotion);
     motionCanvas.classList.toggle('hidden', !isMotion);
     $('motionTransportBar').style.display = isMotion ? 'flex' : 'none';
-    $('canvasHint').textContent = isMotion
-      ? 'Live timeline preview — tap Play or drag scrubber'
-      : state.toolMode === 'paint'
-        ? 'Paint-over mode: drag to cover stray badges/icons'
-        : 'Drop an image here or drag overlays directly';
-
     if (isMotion) {
+      $('canvasHint').textContent = 'Motion preview — tap Play or export GIF89a';
       renderMotionFrame(state.motionTime);
     } else {
       stopMotionPlayback();
+      $('canvasHint').textContent = state.cropActive
+        ? 'Crop mode: drag box to move, corner to resize'
+        : state.toolMode === 'paint'
+          ? 'Spot Retouch: drag to paint over blemishes'
+          : 'Zero watermarks. Zero quotas. Just crisp pixels.';
       renderStudioCanvas();
+    }
+  }
+
+  function switchTab(tab) {
+    const mapped = tab === 'motion' ? 'studio' : (tab === 'layers' || tab === 'frame' || tab === 'kits') ? 'advanced' : tab;
+    state.activeTab = mapped;
+    document.querySelectorAll('.desktop-tab-btn, .bottom-nav-btn').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.tab === mapped);
+    });
+    document.querySelectorAll('.tab-pane').forEach((pane) => {
+      pane.classList.toggle('active', pane.id === `pane-${mapped}`);
+    });
+    if (tab !== 'motion') {
+      setStageMode(false);
+    } else {
+      setStageMode(true);
     }
   }
 
@@ -1378,11 +1385,33 @@
   }
 
   $('inputMainImage').addEventListener('change', async (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const url = await readFileAsDataUrl(file);
-    await setMainImageFromUrl(url);
-    toast(`Loaded ${file.name}`, 'ok');
+    const files = Array.from(e.target.files || []).filter((f) => f.type.startsWith('image/'));
+    if (!files.length) return;
+    if (files.length === 1) {
+      const url = await readFileAsDataUrl(files[0]);
+      await setMainImageFromUrl(url);
+      toast(`Loaded ${files[0].name}`, 'ok');
+    } else {
+      const firstUrl = await readFileAsDataUrl(files[0]);
+      await setMainImageFromUrl(firstUrl);
+      const newScenes = [];
+      for (const file of files) {
+        const url = await readFileAsDataUrl(file);
+        const img = await loadImageFromDataUrl(url);
+        newScenes.push({
+          id: uid('scene'),
+          name: file.name,
+          dataUrl: url,
+          img,
+          duration: Number($('studioGifSpeed').value || 15) / 10,
+          motion: 'none'
+        });
+      }
+      state.scenes = newScenes;
+      renderSceneList();
+      if (typeof renderStudioFrameStrip === 'function') renderStudioFrameStrip();
+      toast(`Loaded ${files.length} frames into GIF maker!`, 'ok');
+    }
     e.target.value = '';
   });
 
@@ -1666,7 +1695,7 @@
     renderLayerList();
     syncSelectedLayerForm();
     renderStudioCanvas();
-    switchTab('layers');
+    renderStudioCanvas();
   }
 
   $('btnAddText').addEventListener('click', () => addOverlay('text'));
@@ -2695,6 +2724,7 @@
 
   /* ---------- BYOK Multi-Provider AI Router (Local Settings Only) ---------- */
   function renderAiProviders() {
+    if (!$('aiPrimaryProvider') || !$('providerList')) return;
     $('aiPrimaryProvider').value = state.aiConfig.primary || 'gemini';
     const list = $('providerList');
     list.innerHTML = '';
@@ -2742,11 +2772,11 @@
     });
   }
 
-  $('aiPrimaryProvider').addEventListener('change', (e) => {
+  if ($('aiPrimaryProvider')) $('aiPrimaryProvider').addEventListener('change', (e) => {
     state.aiConfig.primary = e.target.value;
   });
 
-  $('btnSaveAiSettings').addEventListener('click', () => {
+  if ($('btnSaveAiSettings')) $('btnSaveAiSettings').addEventListener('click', () => {
     ls.set('koaldify_ai_v1', state.aiConfig);
     toast('Saved local BYOK AI router settings', 'ok');
   });
@@ -2806,6 +2836,735 @@
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
   }
+
+
+  /* ======================================================================
+     KOALDIFY EDITS v1.1 — Pure-JS ZIP Store, Interactive Crop, Grid Split,
+     Auto-Enhance, Studio GIF/Sparkles, Job/Drive Handoff, Live Gemini API,
+     and Android PWA Share Target Reader
+     ====================================================================== */
+
+  /* ---------- Pure-JS STORE ZIP Builder (with CRC32, zero CDN) ---------- */
+  const ZipStore = (() => {
+    const crcTable = new Uint32Array(256);
+    for (let n = 0; n < 256; n++) {
+      let c = n;
+      for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+      crcTable[n] = c >>> 0;
+    }
+    function crc32(bytes) {
+      let c = 0xffffffff;
+      for (let i = 0; i < bytes.length; i++) c = crcTable[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+      return (c ^ 0xffffffff) >>> 0;
+    }
+    function u16(arr, v) { arr.push(v & 0xff, (v >>> 8) & 0xff); }
+    function u32(arr, v) { arr.push(v & 0xff, (v >>> 8) & 0xff, (v >>> 16) & 0xff, (v >>> 24) & 0xff); }
+
+    function build(entries) {
+      // entries: [{ name: string, data: Uint8Array }]
+      const enc = new TextEncoder();
+      const localParts = [];
+      const centralParts = [];
+      let offset = 0;
+
+      for (const entry of entries) {
+        const nameBytes = enc.encode(entry.name);
+        const data = entry.data;
+        const crc = crc32(data);
+        const len = data.length;
+
+        const lh = [];
+        u32(lh, 0x04034b50); // Local file header signature
+        u16(lh, 20);         // Version needed
+        u16(lh, 0);          // Flags
+        u16(lh, 0);          // STORE (no compression)
+        u16(lh, 0); u16(lh, 0x5421); // Time/Date
+        u32(lh, crc);
+        u32(lh, len);
+        u32(lh, len);
+        u16(lh, nameBytes.length);
+        u16(lh, 0);
+
+        const lhBuf = new Uint8Array(lh);
+        localParts.push(lhBuf, nameBytes, data);
+
+        const ch = [];
+        u32(ch, 0x02014b50); // Central directory signature
+        u16(ch, 20); u16(ch, 20);
+        u16(ch, 0); u16(ch, 0);
+        u16(ch, 0); u16(ch, 0x5421);
+        u32(ch, crc);
+        u32(ch, len);
+        u32(ch, len);
+        u16(ch, nameBytes.length);
+        u16(ch, 0); u16(ch, 0);
+        u16(ch, 0); u16(ch, 0);
+        u32(ch, 0);
+        u32(ch, offset);
+        centralParts.push(new Uint8Array(ch), nameBytes);
+
+        offset += lhBuf.length + nameBytes.length + len;
+      }
+
+      const centralSize = centralParts.reduce((s, p) => s + p.length, 0);
+      const end = [];
+      u32(end, 0x06054b50);
+      u16(end, 0); u16(end, 0);
+      u16(end, entries.length);
+      u16(end, entries.length);
+      u32(end, centralSize);
+      u32(end, offset);
+      u16(end, 0);
+
+      const all = [...localParts, ...centralParts, new Uint8Array(end)];
+      const total = all.reduce((s, p) => s + p.length, 0);
+      const out = new Uint8Array(total);
+      let pos = 0;
+      for (const p of all) { out.set(p, pos); pos += p.length; }
+      return out;
+    }
+    return { build };
+  })();
+
+  /* ---------- Interactive Crop Box Overlay ---------- */
+  state.cropActive = false;
+  state.cropAspect = 'free';
+  state.cropRect = { x: 0.1, y: 0.1, w: 0.8, h: 0.8 }; // normalized 0..1 of canvasW/H
+  let cropDragMode = null; // 'move' | 'resize'
+  let cropStartPt = null;
+  let cropStartRect = null;
+
+  const origRenderStudio = renderStudioCanvas;
+  renderStudioCanvas = function (includeSelection = true) {
+    origRenderStudio(includeSelection && !state.cropActive);
+    if (state.cropActive && !state.isExporting) {
+      const W = state.canvasW, H = state.canvasH;
+      const rx = state.cropRect.x * W;
+      const ry = state.cropRect.y * H;
+      const rw = state.cropRect.w * W;
+      const rh = state.cropRect.h * H;
+      sCtx.save();
+      // Dim outside crop box
+      sCtx.fillStyle = 'rgba(12, 20, 24, 0.62)';
+      sCtx.beginPath();
+      sCtx.rect(0, 0, W, H);
+      sCtx.rect(rx, ry, rw, rh);
+      sCtx.fill('evenodd');
+      // Rule of thirds grid
+      sCtx.strokeStyle = 'rgba(77, 238, 234, 0.45)';
+      sCtx.lineWidth = Math.max(2, W * 0.0025);
+      for (const f of [1 / 3, 2 / 3]) {
+        sCtx.beginPath(); sCtx.moveTo(rx + rw * f, ry); sCtx.lineTo(rx + rw * f, ry + rh); sCtx.stroke();
+        sCtx.beginPath(); sCtx.moveTo(rx, ry + rh * f); sCtx.lineTo(rx + rw, ry + rh * f); sCtx.stroke();
+      }
+      // Bright crop border
+      sCtx.strokeStyle = '#F2B705';
+      sCtx.lineWidth = Math.max(4, W * 0.005);
+      sCtx.strokeRect(rx, ry, rw, rh);
+      // Corner resize handle (bottom-right)
+      const hs = Math.max(28, W * 0.036);
+      sCtx.fillStyle = '#4DEEEA';
+      sCtx.strokeStyle = '#0C1418';
+      sCtx.lineWidth = 4;
+      sCtx.fillRect(rx + rw - hs / 2, ry + rh - hs / 2, hs, hs);
+      sCtx.strokeRect(rx + rw - hs / 2, ry + rh - hs / 2, hs, hs);
+      sCtx.restore();
+    }
+  };
+
+  studioCanvas.addEventListener('pointerdown', (e) => {
+    if (!state.cropActive) return;
+    e.stopImmediatePropagation();
+    const pt = getCanvasCoords(e);
+    const W = state.canvasW, H = state.canvasH;
+    const rx = state.cropRect.x * W, ry = state.cropRect.y * H;
+    const rw = state.cropRect.w * W, rh = state.cropRect.h * H;
+    const hs = Math.max(44, W * 0.06);
+    if (Math.abs(pt.x - (rx + rw)) < hs && Math.abs(pt.y - (ry + rh)) < hs) {
+      cropDragMode = 'resize';
+    } else if (pt.x >= rx && pt.x <= rx + rw && pt.y >= ry && pt.y <= ry + rh) {
+      cropDragMode = 'move';
+    } else {
+      cropDragMode = null;
+      return;
+    }
+    cropStartPt = pt;
+    cropStartRect = { ...state.cropRect };
+    studioCanvas.setPointerCapture(e.pointerId);
+  }, true);
+
+  studioCanvas.addEventListener('pointermove', (e) => {
+    if (!state.cropActive || !cropDragMode) return;
+    e.stopImmediatePropagation();
+    const pt = getCanvasCoords(e);
+    const dx = (pt.x - cropStartPt.x) / state.canvasW;
+    const dy = (pt.y - cropStartPt.y) / state.canvasH;
+    if (cropDragMode === 'move') {
+      state.cropRect.x = clamp(cropStartRect.x + dx, 0, 1 - state.cropRect.w);
+      state.cropRect.y = clamp(cropStartRect.y + dy, 0, 1 - state.cropRect.h);
+    } else if (cropDragMode === 'resize') {
+      let nw = clamp(cropStartRect.w + dx, 0.12, 1 - cropStartRect.x);
+      let nh = clamp(cropStartRect.h + dy, 0.12, 1 - cropStartRect.y);
+      if (state.cropAspect !== 'free') {
+        const target = parseFloat(state.cropAspect);
+        const pxW = nw * state.canvasW;
+        const pxH = pxW / target;
+        nh = pxH / state.canvasH;
+        if (state.cropRect.y + nh > 1) {
+          nh = 1 - state.cropRect.y;
+          nw = ((nh * state.canvasH) * target) / state.canvasW;
+        }
+      }
+      state.cropRect.w = clamp(nw, 0.12, 1 - state.cropRect.x);
+      state.cropRect.h = clamp(nh, 0.12, 1 - state.cropRect.y);
+    }
+    renderStudioCanvas();
+  }, true);
+
+  studioCanvas.addEventListener('pointerup', (e) => {
+    if (!state.cropActive) return;
+    cropDragMode = null;
+  }, true);
+
+  function setCropActive(active) {
+    state.cropActive = active;
+    $('btnToggleCrop').classList.toggle('active', active);
+    $('cropBoxPanel').classList.toggle('hidden', !active);
+    if (active) {
+      setStageMode(false);
+      state.cropRect = { x: 0.1, y: 0.1, w: 0.8, h: 0.8 };
+      $('canvasHint').textContent = 'Drag crop box to move • Drag cyan corner to resize';
+    } else {
+      $('canvasHint').textContent = 'Zero watermarks. Zero quotas. Just crisp pixels.';
+    }
+    renderStudioCanvas();
+  }
+
+  $('btnToggleCrop').addEventListener('click', () => setCropActive(!state.cropActive));
+  $('btnCancelCrop').addEventListener('click', () => setCropActive(false));
+
+  $('cropLockGrid').addEventListener('click', (e) => {
+    const chip = e.target.closest('.chip');
+    if (!chip) return;
+    document.querySelectorAll('#cropLockGrid .chip').forEach((c) => c.classList.remove('active'));
+    chip.classList.add('active');
+    state.cropAspect = chip.dataset.cropLock;
+    if (state.cropAspect !== 'free') {
+      const target = parseFloat(state.cropAspect);
+      const pxW = state.cropRect.w * state.canvasW;
+      let nh = (pxW / target) / state.canvasH;
+      if (nh > 0.9) {
+        nh = 0.84;
+        state.cropRect.w = clamp((nh * state.canvasH * target) / state.canvasW, 0.15, 0.94);
+      }
+      state.cropRect.h = clamp(nh, 0.15, 0.94);
+      state.cropRect.x = clamp((1 - state.cropRect.w) / 2, 0, 1 - state.cropRect.w);
+      state.cropRect.y = clamp((1 - state.cropRect.h) / 2, 0, 1 - state.cropRect.h);
+      renderStudioCanvas();
+    }
+  });
+
+  async function applyCurrentCrop() {
+    const rx = Math.round(state.cropRect.x * state.canvasW);
+    const ry = Math.round(state.cropRect.y * state.canvasH);
+    const rw = Math.max(32, Math.round(state.cropRect.w * state.canvasW));
+    const rh = Math.max(32, Math.round(state.cropRect.h * state.canvasH));
+    state.isExporting = true;
+    renderStudioCanvas(false);
+    const c = document.createElement('canvas');
+    c.width = rw;
+    c.height = rh;
+    c.getContext('2d').drawImage(studioCanvas, rx, ry, rw, rh, 0, 0, rw, rh);
+    state.isExporting = false;
+    const dataUrl = c.toDataURL('image/png');
+    state.canvasW = rw;
+    state.canvasH = rh;
+    state.ratioLabel = 'Cropped';
+    $('inputCanvasW').value = rw;
+    $('inputCanvasH').value = rh;
+    state.layers = [];
+    state.strokes = [];
+    state.cropActive = false;
+    $('btnToggleCrop').classList.remove('active');
+    $('cropBoxPanel').classList.add('hidden');
+    await setMainImageFromUrl(dataUrl);
+    renderLayerList();
+    syncSelectedLayerForm();
+    toast(`Cropped cleanly to ${rw}×${rh}px`, 'ok');
+  }
+  $('btnApplyCrop').addEventListener('click', applyCurrentCrop);
+
+  /* ---------- 1-Tap Auto-Enhance ---------- */
+  function runAutoEnhance() {
+    const preset = { brightness: 8, contrast: 16, saturation: 12, sharpness: 28, warmth: 4, vignette: 8 };
+    Object.assign(state.filters, preset);
+    filterBind.forEach(([id, key, labelId]) => {
+      if ($(id)) {
+        $(id).value = state.filters[key];
+        $(labelId).textContent = String(state.filters[key]);
+      }
+    });
+    renderStudioCanvas();
+    toast('Auto-Enhance applied! (Tweak anytime in Advanced)', 'ok');
+  }
+  $('btnAutoEnhance').addEventListener('click', runAutoEnhance);
+
+  /* ---------- 2×2 & 3×3 Grid Split + Pure-JS ZIP Download ---------- */
+  let lastSplitTiles = []; // [{ name, dataUrl, bytes }]
+
+  async function runGridSplit(gridN = 2) {
+    if (!state.mainImage) {
+      toast('Load a sprite sheet or image first', 'error');
+      return;
+    }
+    const img = state.mainImage;
+    const tileW = Math.floor(img.width / gridN);
+    const tileH = Math.floor(img.height / gridN);
+    const side = Math.min(tileW, tileH);
+    const offX = Math.floor((img.width - side * gridN) / 2);
+    const offY = Math.floor((img.height - side * gridN) / 2);
+
+    lastSplitTiles = [];
+    const gridEl = $('splitTilesGrid');
+    gridEl.className = `split-tiles cols-${gridN}`;
+    gridEl.innerHTML = '';
+    $('splitPreviewTitle').textContent = `${gridN}×${gridN} Split (${gridN * gridN} PNGs • ${side}×${side}px each)`;
+    $('splitPreviewWrap').classList.remove('hidden');
+
+    let idx = 1;
+    for (let r = 0; r < gridN; r++) {
+      for (let col = 0; col < gridN; col++) {
+        const c = document.createElement('canvas');
+        c.width = side;
+        c.height = side;
+        c.getContext('2d').drawImage(img, offX + col * side, offY + r * side, side, side, 0, 0, side, side);
+        const dataUrl = c.toDataURL('image/png');
+        const b64 = dataUrl.split(',')[1];
+        const binStr = atob(b64);
+        const bytes = new Uint8Array(binStr.length);
+        for (let i = 0; i < binStr.length; i++) bytes[i] = binStr.charCodeAt(i);
+        const name = `koaldify-tile-r${r + 1}c${col + 1}.png`;
+        const tileObj = { name, dataUrl, bytes };
+        lastSplitTiles.push(tileObj);
+
+        const card = document.createElement('div');
+        card.className = 'split-tile';
+        card.innerHTML = `<img src="${dataUrl}" alt="Tile ${idx}" /><button type="button" class="btn btn-sm btn-ghost">Tile ${idx} PNG</button>`;
+        card.querySelector('button').addEventListener('click', () => {
+          triggerDownload(new Blob([bytes], { type: 'image/png' }), name);
+          recordCompletedExport(name);
+        });
+        gridEl.appendChild(card);
+        idx++;
+      }
+    }
+    toast(`Sliced into ${gridN * gridN} crisp PNG tiles!`, 'ok');
+  }
+
+  $('btnGridSplit2').addEventListener('click', () => runGridSplit(2));
+  $('btnGridSplit3').addEventListener('click', () => runGridSplit(3));
+  $('btnCloseSplit').addEventListener('click', () => $('splitPreviewWrap').classList.add('hidden'));
+  $('btnDownloadSplitZip').addEventListener('click', () => {
+    if (!lastSplitTiles.length) return;
+    const zipBytes = ZipStore.build(lastSplitTiles.map((t) => ({ name: t.name, data: t.bytes })));
+    const fname = `koaldify-split-${lastSplitTiles.length}-tiles.zip`;
+    triggerDownload(new Blob([zipBytes], { type: 'application/zip' }), fname);
+    recordCompletedExport(fname);
+  });
+
+  /* ---------- Studio 1-Tap GIF / Motion-Comic Strip & Transitions ---------- */
+  function renderStudioFrameStrip() {
+    const strip = $('studioFrameStrip');
+    if (!strip) return;
+    strip.innerHTML = '';
+    if (!state.scenes.length) {
+      strip.innerHTML = '<span style="font-size:11.5px;color:var(--text-muted);padding:6px;">Add 2+ frames to make a looping GIF89a or motion-comic clip.</span>';
+      return;
+    }
+    state.scenes.forEach((sc, idx) => {
+      const chip = document.createElement('div');
+      chip.className = 'frame-chip';
+      chip.innerHTML = `<img src="${sc.dataUrl}" alt="Frame ${idx + 1}" /><span style="font-size:10px;color:var(--cyan);">#${idx + 1}</span><button type="button" title="Remove">×</button>`;
+      chip.querySelector('button').addEventListener('click', () => {
+        state.scenes.splice(idx, 1);
+        renderStudioFrameStrip();
+        renderSceneList();
+        renderMotionFrame(0);
+      });
+      strip.appendChild(chip);
+    });
+  }
+
+  $('inputStudioFrames').addEventListener('change', async (e) => {
+    const files = Array.from(e.target.files || []).filter((f) => f.type.startsWith('image/'));
+    if (!files.length) return;
+    const dur = Number($('studioGifSpeed').value || 15) / 10;
+    for (const file of files) {
+      const url = await readFileAsDataUrl(file);
+      const img = await loadImageFromDataUrl(url);
+      state.scenes.push({ id: uid('scene'), name: file.name, dataUrl: url, img, duration: dur, motion: 'none' });
+    }
+    renderStudioFrameStrip();
+    renderSceneList();
+    setStageMode(true);
+    toast(`Added ${files.length} frame${files.length === 1 ? '' : 's'} to GIF maker`, 'ok');
+    e.target.value = '';
+  });
+
+  $('studioGifSpeed').addEventListener('input', (e) => {
+    const sec = Number(e.target.value) / 10;
+    $('valStudioGifSpeed').textContent = `${sec.toFixed(1)}s`;
+    state.scenes.forEach((s) => { s.duration = sec; });
+    renderSceneList();
+    updateMotionTimeUI();
+  });
+
+  $('studioTransition').addEventListener('change', (e) => {
+    const mode = e.target.value;
+    state.studioTransition = mode;
+    if (mode === 'cut') {
+      state.crossfade = 0;
+      state.scenes.forEach((s) => { s.motion = 'none'; });
+    } else if (mode === 'crossfade') {
+      state.crossfade = 0.4;
+      state.scenes.forEach((s) => { s.motion = 'none'; });
+    } else if (mode === 'pop') {
+      state.crossfade = 0.25;
+      state.scenes.forEach((s, i) => { s.motion = i % 2 === 0 ? 'zoom-in' : 'zoom-out'; });
+    } else if (mode === 'sparkles') {
+      state.crossfade = 0.35;
+      state.scenes.forEach((s, i) => { s.motion = i % 2 === 0 ? 'zoom-in' : 'pan-up'; });
+    }
+    $('inputCrossfade').value = Math.round(state.crossfade * 10);
+    $('valCrossfade').textContent = `${state.crossfade.toFixed(1)}s`;
+    renderSceneList();
+    renderMotionFrame(state.motionTime);
+  });
+
+  // Add subtle animated comic sparkles overlay when transition === 'sparkles'
+  const origRenderMotion = renderMotionFrame;
+  renderMotionFrame = function (t, targetCtx = mCtx, targetCanvas = motionCanvas) {
+    origRenderMotion(t, targetCtx, targetCanvas);
+    if (state.studioTransition === 'sparkles') {
+      const W = targetCanvas.width, H = targetCanvas.height;
+      targetCtx.save();
+      for (let i = 0; i < 6; i++) {
+        const phase = (t * 2.2 + i * 1.15) % 2;
+        const alpha = Math.max(0, Math.sin((phase / 2) * Math.PI)) * 0.85;
+        const sx = ((i * 197 + 110) % 900) / 1000 * W;
+        const sy = ((i * 313 + 90) % 860) / 1000 * H;
+        const r = (10 + (i % 3) * 6) * (W / 720) * (0.6 + alpha * 0.5);
+        targetCtx.globalAlpha = alpha;
+        targetCtx.fillStyle = i % 2 === 0 ? '#F5B82E' : '#4DEEEA';
+        targetCtx.beginPath();
+        targetCtx.moveTo(sx, sy - r);
+        targetCtx.lineTo(sx + r * 0.28, sy - r * 0.28);
+        targetCtx.lineTo(sx + r, sy);
+        targetCtx.lineTo(sx + r * 0.28, sy + r * 0.28);
+        targetCtx.lineTo(sx, sy + r);
+        targetCtx.lineTo(sx - r * 0.28, sy + r * 0.28);
+        targetCtx.lineTo(sx - r, sy);
+        targetCtx.lineTo(sx - r * 0.28, sy - r * 0.28);
+        targetCtx.closePath();
+        targetCtx.fill();
+      }
+      targetCtx.restore();
+    }
+  };
+
+  $('btnStudioPreviewMotion').addEventListener('click', () => {
+    setStageMode(true);
+    if (!state.motionPlaying) $('btnMotionPlay').click();
+  });
+  $('btnStudioExportGif').addEventListener('click', () => $('btnExportGif').click());
+  $('btnStudioExportVideo').addEventListener('click', () => $('btnExportVideo').click());
+  $('btnQuickSaveDone').addEventListener('click', () => {
+    exportFullResImage();
+    toast('Saved! Upload to Drive → Koaldify App → Done anytime.', 'ok');
+  });
+  $('btnExportToDone').addEventListener('click', () => {
+    exportFullResImage();
+    toast('Exported for Drive → Koaldify App → Done!', 'ok');
+  });
+
+  /* ---------- Receive Job / Drive Mailbox + Recipe Runner ---------- */
+  function logJob(msg) {
+    const el = $('jobStatusLog');
+    el.classList.remove('hidden');
+    el.textContent = msg;
+  }
+
+  async function executeJobRecipe(recipe) {
+    if (!recipe || typeof recipe !== 'object') {
+      toast('Invalid job.json object', 'error');
+      return;
+    }
+    const steps = Array.isArray(recipe.steps) ? recipe.steps : [recipe];
+    const done = [];
+    for (const step of steps) {
+      const act = String(step.action || '').toLowerCase();
+      if (act === 'resize') {
+        const w = clamp(Number(step.width) || 1080, 64, 4096);
+        const h = clamp(Number(step.height) || 1080, 64, 4096);
+        state.canvasW = w; state.canvasH = h; state.ratioLabel = step.label || 'Job Resize';
+        $('inputCanvasW').value = w; $('inputCanvasH').value = h;
+        renderStudioCanvas();
+        done.push(`resized ${w}×${h}`);
+      } else if (act === 'auto_enhance') {
+        runAutoEnhance();
+        done.push('auto_enhance');
+      } else if (act === 'grid_split') {
+        const n = Number(step.grid) === 3 ? 3 : 2;
+        await runGridSplit(n);
+        done.push(`grid_split ${n}×${n}`);
+      } else if (act === 'crop') {
+        state.cropRect = {
+          x: clamp(Number(step.x ?? 0.1), 0, 0.8),
+          y: clamp(Number(step.y ?? 0.1), 0, 0.8),
+          w: clamp(Number(step.w ?? 0.8), 0.15, 1),
+          h: clamp(Number(step.h ?? 0.8), 0.15, 1)
+        };
+        await applyCurrentCrop();
+        done.push('crop');
+      } else if (act === 'make_gif') {
+        if (step.speed) {
+          const sec = clamp(Number(step.speed), 0.5, 5);
+          state.scenes.forEach((s) => { s.duration = sec; });
+          $('studioGifSpeed').value = Math.round(sec * 10);
+          $('valStudioGifSpeed').textContent = `${sec.toFixed(1)}s`;
+        }
+        if (step.transition) {
+          $('studioTransition').value = step.transition;
+          $('studioTransition').dispatchEvent(new Event('change'));
+        }
+        setStageMode(true);
+        if (step.auto_export) $('btnExportGif').click();
+        done.push('make_gif ready');
+      }
+    }
+    const summary = done.length ? `Completed job: ${done.join(' → ')}` : 'Recipe parsed (no recognized actions).';
+    logJob(summary);
+    toast(summary, done.length ? 'ok' : 'info');
+  }
+
+  $('inputImportJob').addEventListener('change', async (e) => {
+    const files = Array.from(e.target.files || []);
+    if (!files.length) return;
+    let jobFile = null;
+    const imgFiles = [];
+    for (const f of files) {
+      if (f.name.toLowerCase().endsWith('.json') || f.type === 'application/json') jobFile = f;
+      else if (f.type.startsWith('image/')) imgFiles.push(f);
+    }
+    if (imgFiles.length === 1) {
+      await setMainImageFromUrl(await readFileAsDataUrl(imgFiles[0]));
+    } else if (imgFiles.length > 1) {
+      await setMainImageFromUrl(await readFileAsDataUrl(imgFiles[0]));
+      const loaded = [];
+      for (const imf of imgFiles) {
+        const u = await readFileAsDataUrl(imf);
+        const im = await loadImageFromDataUrl(u);
+        loaded.push({ id: uid('scene'), name: imf.name, dataUrl: u, img: im, duration: 1.5, motion: 'none' });
+      }
+      state.scenes = loaded;
+      renderStudioFrameStrip();
+      renderSceneList();
+    }
+    if (jobFile) {
+      try {
+        const txt = await jobFile.text();
+        $('pasteJobJson').value = txt;
+        await executeJobRecipe(JSON.parse(txt));
+      } catch (err) {
+        toast('Could not parse job.json: ' + err.message, 'error');
+      }
+    } else if (imgFiles.length) {
+      logJob(`Imported ${imgFiles.length} image(s) from picker.`);
+      toast(`Imported ${imgFiles.length} image(s)!`, 'ok');
+    }
+    e.target.value = '';
+  });
+
+  $('btnRunPastedJob').addEventListener('click', async () => {
+    const raw = $('pasteJobJson').value.trim();
+    if (!raw) { toast('Paste a job.json recipe first', 'error'); return; }
+    try {
+      await executeJobRecipe(JSON.parse(raw));
+    } catch (err) {
+      toast('Invalid JSON: ' + err.message, 'error');
+    }
+  });
+
+  /* ---------- 1-Tap AI Handoff Bundle ---------- */
+  $('btnAiHandoff').addEventListener('click', async () => {
+    const bundle = {
+      app: 'Koaldify Edits v1.1',
+      project: state.projectName,
+      canvas: { width: state.canvasW, height: state.canvasH, ratio: state.ratioLabel, fitMode: state.fitMode },
+      filters: state.filters,
+      sceneCount: state.scenes.length,
+      brandKit: getActiveKit().name,
+      promptNote: 'Paste this into Gemini, ChatGPT, or Claude to brainstorm edits or generate a Koaldify job.json recipe (actions: crop, resize, auto_enhance, grid_split, make_gif).'
+    };
+    const text = JSON.stringify(bundle, null, 2);
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch (_) {
+      const ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (__) {}
+      ta.remove();
+    }
+    triggerDownload(new Blob([text], { type: 'application/json' }), 'koaldify-ai-handoff.json');
+    toast('Copied & downloaded AI handoff bundle!', 'ok');
+  });
+
+  /* ---------- Live Gemini API Integration (AI Tab) ---------- */
+  let lastAiRecipeJson = null;
+
+  function syncGeminiKeyStatus() {
+    const key = (ls.get('koaldify_gemini_key_v1', '') || '').trim();
+    const model = (ls.get('koaldify_gemini_model_v1', 'gemini-2.5-flash') || 'gemini-2.5-flash').trim();
+    $('geminiApiKeyInput').value = key;
+    $('geminiModelInput').value = model;
+    $('aiStatusDot').classList.toggle('ready', key.length > 8);
+    $('aiStatusText').textContent = key.length > 8 ? 'Key saved' : 'No key';
+  }
+
+  $('btnToggleGeminiKey').addEventListener('click', (e) => {
+    const inp = $('geminiApiKeyInput');
+    const isPw = inp.type === 'password';
+    inp.type = isPw ? 'text' : 'password';
+    e.target.textContent = isPw ? 'Hide' : 'Show';
+  });
+  $('btnSaveGeminiKey').addEventListener('click', () => {
+    const k = $('geminiApiKeyInput').value.trim();
+    const m = $('geminiModelInput').value.trim() || 'gemini-2.5-flash';
+    ls.set('koaldify_gemini_key_v1', k);
+    ls.set('koaldify_gemini_model_v1', m);
+    syncGeminiKeyStatus();
+    toast('Saved Gemini key locally on device', 'ok');
+  });
+  $('btnClearGeminiKey').addEventListener('click', () => {
+    ls.set('koaldify_gemini_key_v1', '');
+    syncGeminiKeyStatus();
+    toast('Cleared Gemini API key');
+  });
+
+  function getCanvasJpegBase64(maxDim = 768) {
+    const scale = Math.min(1, maxDim / Math.max(state.canvasW, state.canvasH));
+    const c = document.createElement('canvas');
+    c.width = Math.max(64, Math.round(state.canvasW * scale));
+    c.height = Math.max(64, Math.round(state.canvasH * scale));
+    c.getContext('2d').drawImage(studioCanvas, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', 0.82).split(',')[1];
+  }
+
+  async function callGemini(prompt, includeImage = false) {
+    const key = ($('geminiApiKeyInput').value || '').trim();
+    const model = ($('geminiModelInput').value || 'gemini-2.5-flash').trim();
+    if (!key) {
+      toast('Enter your Google AI Studio API key first', 'error');
+      return null;
+    }
+    const parts = [{ text: prompt }];
+    if (includeImage && state.mainImage) {
+      parts.push({
+        inlineData: { mimeType: 'image/jpeg', data: getCanvasJpegBase64(768) }
+      });
+    }
+    const box = $('aiResponseBox');
+    box.classList.remove('hidden');
+    $('aiResponseActions').classList.remove('hidden');
+    $('btnApplyAiRecipe').disabled = true;
+    lastAiRecipeJson = null;
+    box.textContent = `Calling Gemini (${model})…`;
+
+    try {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`;
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ contents: [{ parts }] })
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        const msg = json?.error?.message || `HTTP ${res.status}`;
+        box.textContent = `Error: ${msg}`;
+        toast('Gemini API error — check key/quota', 'error');
+        return null;
+      }
+      const text = json?.candidates?.[0]?.content?.parts?.map((p) => p.text || '').join('\n').trim() || '(No text returned)';
+      box.textContent = text;
+      // Extract JSON recipe if present
+      const m = text.match(/```json\s*([\s\S]*?)```/i) || text.match(/(\{[\s\S]*"action"[\s\S]*\})/);
+      if (m) {
+        try {
+          lastAiRecipeJson = JSON.parse(m[1]);
+          $('btnApplyAiRecipe').disabled = false;
+        } catch (_) {}
+      }
+      return text;
+    } catch (err) {
+      box.textContent = `Network error: ${err.message}. Verify your connection and API key.`;
+      return null;
+    }
+  }
+
+  $('btnTestGemini').addEventListener('click', () => callGemini('Reply in one short upbeat sentence confirming Koaldify Edits v1.1 API connection works.', false));
+  $('btnAiAnalyze').addEventListener('click', () => {
+    const extra = $('aiExtraNotes').value.trim();
+    callGemini(`Analyze this indie app graphic concisely (composition, contrast, readability, and 2 quick improvements). ${extra}`, true);
+  });
+  $('btnAiPolish').addEventListener('click', () => {
+    const extra = $('aiExtraNotes').value.trim();
+    callGemini(`Suggest a crisp crop/polish strategy for this image. Include one \`\`\`json block using Koaldify Edits recipe actions (auto_enhance, resize with width/height, crop with x/y/w/h 0..1, or grid_split with grid 2 or 3). ${extra}`, true);
+  });
+  $('btnAiRecipe').addEventListener('click', () => {
+    const extra = $('aiExtraNotes').value.trim();
+    callGemini(`Create an animation job.json recipe for Koaldify Edits v1.1 wrapped in a \`\`\`json code block. Valid actions in "steps": auto_enhance, resize (width, height), make_gif (speed 0.5-5, transition: "cut"|"crossfade"|"pop"|"sparkles"). User note: ${extra || 'fun promo loop'}`, true);
+  });
+  $('btnAiCaption').addEventListener('click', () => {
+    const extra = $('aiExtraNotes').value.trim();
+    callGemini(`Write 1 short, punchy indie-dev app store/social caption (with 3 relevant hashtags) for this graphic. ${extra}`, true);
+  });
+  $('btnApplyAiRecipe').addEventListener('click', async () => {
+    if (!lastAiRecipeJson) return;
+    $('pasteJobJson').value = JSON.stringify(lastAiRecipeJson, null, 2);
+    switchTab('studio');
+    await executeJobRecipe(lastAiRecipeJson);
+  });
+  $('btnCopyAiOutput').addEventListener('click', async () => {
+    const t = $('aiResponseBox').textContent || '';
+    try { await navigator.clipboard.writeText(t); } catch (_) {}
+    toast('Copied AI output!', 'ok');
+  });
+
+  /* ---------- Android PWA Share Target Reader ---------- */
+  async function checkSharedTarget() {
+    try {
+      const params = new URLSearchParams(location.search);
+      if (params.get('shared') !== '1' || typeof caches === 'undefined') return;
+      const cache = await caches.open('koaldify-shared-v1.1');
+      const res = await cache.match('./__shared_image__');
+      if (!res) return;
+      const blob = await res.blob();
+      const url = await readFileAsDataUrl(blob);
+      await setMainImageFromUrl(url);
+      await cache.delete('./__shared_image__');
+      history.replaceState(null, '', './index.html');
+      toast('Opened shared image straight in Studio!', 'ok');
+    } catch (_) {}
+  }
+
+  /* ---------- Hook v1.1 init ---------- */
+  const origInit = init;
+  init = async function () {
+    await origInit();
+    syncGeminiKeyStatus();
+    renderStudioFrameStrip();
+    await checkSharedTarget();
+  };
 
   init();
 })();

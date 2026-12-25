@@ -1,54 +1,61 @@
-# Koaldify Edits v1.0.1
+# Koaldify Edits v1.1
 
-A **100% free, ad-free, watermark-free, offline-capable PWA creative studio** designed for indie developers on phones (Pixel 9 Pro Chrome, iPhone Safari) and desktop. Every image resize, filter, overlay, retouch stroke, GIF encode, and video recording runs **locally in your browser** with zero servers, zero uploads, and zero AI quotas.
+A **100% free, ad-free, watermark-free, offline-capable creative studio** built for indie developers on phones (Pixel 9 Pro Chrome, iPhone Safari), Android APK, and desktop. Every crop, grid split, resize, enhance, overlay, GIF89a encode, and video recording runs **locally on your device**.
 
-## Features
+## What's New in v1.1
 
-- **Frame & Ratio Studio:** Exact aspect-ratio presets (`9:16`, `4:5`, `1:1`, `16:9`, `Play Store Feature 1024×500`, `App Icon 512×512`, plus custom `W×H`), zero-crop **Fit** mode (auto edge-sampled color, custom solid color + eyedropper, two-color gradient, or blurred photo fill), **Fill/Zoom** pan & scale, real pixel enhancements (Brightness, Contrast, Saturation, 3×3 unsharp Sharpness, Warmth, Vignette), and full-res `PNG` / `JPEG` / `WebP` export.
-- **Overlays & Retouch:** Draggable/touch-friendly, resizable, rotatable text layers, comic speech bubbles (round, jagged burst, rounded box with movable tail left/center/right/none), rounded pill promo banners, PNG/sticker cutouts, plus non-destructive **Spot Retouch / Paint-Over** brush with eyedropper, hardness/size sliders, Undo/Redo stack, and layer manager.
-- **Splash & Motion Timeline (GIF / Video):** Multi-scene image sequencer with reorder/duplicate/remove, exact per-scene hold duration (`0.5s`–`20s`, `1×`/`2×`/`3×` quick multipliers), motion presets (`None`, `Slow Zoom In`, `Slow Zoom Out`, `Pan Up`, `Pan Down`), crossfade transitions (`0s`–`1.5s`), optional local audio track with live waveform preview + start/end/fade-out sliders, Canvas `MediaRecorder` video export (`WebM` or `MP4` depending on browser), and a **built-in pure-JavaScript offline animated GIF encoder** (median-cut quantization + LZW + looping GIF89a).
-- **Kits, Projects & Settings:** Local project library (`IndexedDB` with `localStorage` fallback), portable JSON project backup export/import, reusable **Brand Kits** (pre-seeded with `F.I.T.I.L.D.I.M.`), local-only **BYOK Multi-Provider AI Router** settings slot (Gemini, OpenAI, Replicate, fal.ai, Custom endpoint), and a gentle dismissible Support the Dev card after 3 completed exports.
+- **Simplified 3-Tab Mobile-First UI:**
+  - **Studio** (default): Source dropzone, Quick Actions bar (**Crop** with interactive drag/resize box, **2×2 / 3×3 Grid Split** with per-tile PNG download + pure-JS **Download All ZIP**, **1-Tap Resize Presets** for Avatar `512×512` / Trivia BG `9:16` / Play Store `1024×500` / `1:1` / `4:5` / `16:9`, **Auto-Enhance**, and **Koala Krew Stickers**), **1-Tap GIF / Motion-Comic Maker** (`cut`, `crossfade`, `pop/zoom`, `sparkles`), and **Receive Job / Drive Handoff** (`job.json` + images picker, Paste JSON box, 1-Tap AI Handoff bundle, and Save to Done).
+  - **AI Tab:** Live browser-to-Gemini HTTPS integration (`generativelanguage.googleapis.com`) using your own Google AI Studio API key stored strictly in `localStorage` on device. Includes Analyze Current Image, Suggest Polish/Crop, Generate Animation `job.json` Recipe (with **1-Tap Apply to Studio**), and Write App/Social Caption.
+  - **Advanced Tab:** Custom `W×H`, manual enhancement sliders, Background Fill options, full Overlays & Spot Retouch controls, **Brand Kits** (`My Apps — Koala Krew`, `F.I.T.I.L.D.I.M.`), fine-grained Motion Timeline + audio trim/waveform, Export format/quality, IndexedDB Projects + JSON backup, and **Setup & Drive Guide**.
+- **Android PWA Share Target (`share_target`):** Share any image directly from Google Photos or Files by Google to **Koaldify Edits**.
+- **Optional Capacitor Android APK Scaffold:** Includes `capacitor.config.json`, `package.json`, `.github/workflows/build-android-apk.yml`, and `README_APK.md` (minimal permissions, secrets only via GitHub Secrets).
 
-## Free Hosting on GitHub Pages
+## Setup Guides
 
-1. Create a new public repository on GitHub (for example `koaldify-edits`).
-2. Upload all files from this folder (`index.html`, `styles.css`, `app.js`, `manifest.json`, `sw.js`, and `README.md`) to the root of the `main` branch.
-3. In your repository, go to **Settings → Pages**.
-4. Under **Build and deployment**, select **Deploy from a branch**, choose branch **`main`** and folder **`/ (root)`**, then click **Save**.
-5. After about 1 minute, your live HTTPS studio will be ready at `https://<your-username>.github.io/koaldify-edits/`.
+### 1. Android Chrome PWA (Zero Build Required)
+1. Deploy the flat root files (`index.html`, `styles.css`, `app.js`, `manifest.json`, `sw.js`, PNG/SVG icons) to GitHub Pages or Cloudflare Workers.
+2. Open your live HTTPS URL (e.g., `https://koaldify.ennisday21dev.com`) in **Chrome** on Pixel 9 Pro.
+3. Do one hard refresh after updating to `v1.1`.
+4. Tap **⋮ → Install app / Add to Home screen**. You can also tap **Share → Koaldify Edits** on images in Google Photos or Files!
 
-## Install as a Mobile App ("Add to Home Screen")
+### 2. Android APK Install (Optional)
+See **`README_APK.md`** for one-click GitHub Actions builds (`app-debug.apk` or signed `app-release.apk` via GitHub Secrets).
 
-### Android (Pixel 9 Pro / Chrome)
-1. Open your GitHub Pages URL in **Chrome**.
-2. Tap the **⋮** menu in the top-right corner.
-3. Tap **Add to Home screen** → **Install** (or **Create shortcut**).
-4. Launch **Koaldify Edits** from your home screen — it opens full-screen and works offline after the first load.
+### 3. iPhone Safari
+1. Open your live HTTPS URL in **Safari**.
+2. Tap **Share** (square with upward arrow) → **Add to Home Screen** → **Add**.
 
-### iPhone (Safari)
-1. Open your GitHub Pages URL in **Safari**.
-2. Tap the **Share** button (square with upward arrow).
-3. Scroll down and tap **Add to Home Screen** → **Add**.
-4. Launch from your home screen for standalone studio editing.
+### 4. Windows Chrome Local Folder Workflow
+1. Open your live URL in Chrome (or install via the address bar **Install** icon).
+2. Drag and drop images, sprite sheets, or `job.json` directly from File Explorer into the Studio dropzone.
+3. Save outputs straight to your synced local folder or Google Drive for Desktop folder.
 
-## Browser Compatibility Notes
+### 5. Google Drive Mailbox (`Koaldify App` → `Inbox` / `Done`)
+1. Drop source images and optional `job.json` into **`Koaldify App/Inbox`** in Google Drive.
+2. In Koaldify Edits **Studio → Receive Job**, tap **Import Job (`job.json` + images)** — Android's file picker shows **Google Drive → Koaldify App → Inbox** directly.
+3. After processing, tap **Save / Export to Done** to download your finished asset, then upload/move it into **`Koaldify App/Done`**.
 
-- **Animated GIF export** uses a pure-JavaScript encoder and produces a standard looping `.gif` on both Chrome and Safari without external CDNs.
-- **Video export** uses `canvas.captureStream()` + `MediaRecorder`:
-  - **Chrome (Android & Desktop)** typically exports `video/webm` (with VP9/VP8 codecs) and supports synced Web Audio tracks.
-  - **Safari (iOS & macOS)** typically exports `video/mp4` when supported by the iOS version; otherwise the studio alerts you to the exact supported MIME format.
-- **Offline Storage:** Projects are stored locally in `IndexedDB` (with automatic `localStorage` fallback). Exporting a portable `.json` backup regularly is recommended before clearing browser site data.
+## Privacy & API Key Safety
 
-## Repository Structure
+- Core studio features run **100% offline with zero API keys** and zero tracking, ads, or watermarks.
+- Your optional **Gemini API key** from [Google AI Studio](https://aistudio.google.com) is stored **strictly in `localStorage` on your device** — never hardcoded in source code or sent to any server other than Google's official `generativelanguage.googleapis.com` API when you tap an AI button.
+- Note: A Gemini API key uses a **separate quota** from Gemini App subscriptions. Text/vision/recipe actions work on the free tier; API image/video generation requires billing.
+
+## Flat Root Structure (Phone-Upload Safe)
 
 ```text
-koaldify-edits-v1.0.1/
+koaldify-edits-v1.1/
 ├── index.html
 ├── styles.css
 ├── app.js
 ├── manifest.json
 ├── sw.js
 ├── README.md
+├── README_APK.md
+├── capacitor.config.json
+├── package.json
+├── .github/workflows/build-android-apk.yml
 ├── icon-192.png
 ├── icon-512.png
 ├── icon-maskable-512.png
@@ -61,9 +68,3 @@ koaldify-edits-v1.0.1/
 ├── crew-raccoon.svg
 └── crew-turtle.svg  # Koala Krew assets (Koala, Raccoon & Laura Turtle)
 ```
-
-> **Koala Krew** is the official umbrella name for the recurring comic mascot crew: the **Koala** lead mascot, **Raccoon** sidekick, and **Laura Turtle** sidekick.
-
-## License
-
-Free for personal and indie-developer creative workflows. No ads, no watermarks, no tracking.

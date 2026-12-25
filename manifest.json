@@ -1,19 +1,14 @@
 {
   "name": "Koaldify Edits",
   "short_name": "Koaldify Edits",
-  "description": "100% free, ad-free, watermark-free, offline-capable creative studio for indie developers.",
+  "description": "Koaldify Edits v1.1 — 100% free, ad-free, watermark-free, offline-capable creative studio for indie developers.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#122026",
   "theme_color": "#1C2E35",
-  "categories": [
-    "graphics",
-    "photo",
-    "productivity",
-    "utilities"
-  ],
+  "categories": ["graphics", "photo", "productivity", "utilities"],
   "icons": [
     {
       "src": "./icon-192.png",
@@ -45,5 +40,20 @@
       "type": "image/svg+xml",
       "purpose": "any"
     }
-  ]
+  ],
+  "share_target": {
+    "action": "./index.html?share=1",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "files": [
+        {
+          "name": "media",
+          "accept": ["image/*"]
+        }
+      ]
+    }
+  }
 }
